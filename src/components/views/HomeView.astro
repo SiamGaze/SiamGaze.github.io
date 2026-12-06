@@ -83,11 +83,8 @@ const workHref = (id: string) => withLocale(locale, `/work/${id}/`);
       <h3>{t.plan.title}</h3>
       <p>{t.plan.lead}</p>
       <div class="plan-actions">
-        <a class="plan-link" href={locale === 'zh' ? '/zh/research/plan/' : '/research/plan/'}>
-          {t.researchActions.plan} →
-        </a>
-        <a class="plan-link" href={locale === 'zh' ? '/zh/research/knowledge/' : '/research/knowledge/'}>
-          {t.researchActions.knowledge} →
+        <a class="plan-link" href={locale === 'zh' ? '/zh/research/' : '/research/'}>
+          {t.researchCta} →
         </a>
       </div>
     </div>

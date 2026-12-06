@@ -20,7 +20,7 @@ export interface SiteCopy {
   switchLabel: string;
   social: { label: string; href: string }[];
   plan: { label: string; title: string; lead: string; cta: string };
-  researchActions: { plan: string; knowledge: string };
+  researchCta: string;
   hero: {
     kicker: string;
     title: string;
@@ -85,7 +85,7 @@ const zh: SiteCopy = {
     lead: '正在推进的研究计划：分层解锁具身系统的自我改进，并由独立评测判定，而不是系统自证。',
     cta: '阅读完整研究计划',
   },
-  researchActions: { plan: '研究计划', knowledge: '研究与知识库' },
+  researchCta: '查看研究',
   hero: {
     kicker: '具身智能 · 世界模型 · 仿真数据',
     title: '用世界模型和<em>仿真</em><br>给具身智能造数据',
@@ -192,7 +192,7 @@ const en: SiteCopy = {
     lead: 'A working research plan: unlock embodied self-improvement capability by capability, judged by an independent evaluator rather than self-reported.',
     cta: 'Read the full research plan',
   },
-  researchActions: { plan: 'Research plan', knowledge: 'Research & knowledge' },
+  researchCta: 'Explore research',
   hero: {
     kicker: 'Embodied AI · World Models · Simulation Data',
     title: 'Building data for embodied AI<br>with world models and <em>simulation</em>',

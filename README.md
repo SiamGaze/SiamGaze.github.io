@@ -90,7 +90,7 @@ grep -rn "CF_WEB_ANALYTICS_TOKEN_PLACEHOLDER" \
 | `npm run check` | 0 error |
 | `npm run build` | 成功，0 warning，39 页（含 2 个旧链接重定向页） |
 | 首页可见正文 | 900 字（≤900 限制） |
-| 浏览器审计（24 路由 × 3 宽度 = 72 条） | 0 异常：无横向滚动、每页唯一 `h1`、lang 正确、外链 rel 正确 |
+| 浏览器审计（20 路由 × 3 宽度 = 60 条） | 0 异常：无横向滚动、每页唯一 `h1`、lang 正确、外链 rel 正确 |
 | 首页强调色元素 | 3 处（kicker / H1 强调词 / 邮箱） |
 | 双语搜索 E2E | 英文搜 "world model"、中文搜「世界模型」均命中 |
 | Lighthouse（首页） | Desktop 100/100/96/100，Mobile 100/100/96/100（性能/可访问性/最佳实践/SEO） |
