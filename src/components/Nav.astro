@@ -1,6 +1,6 @@
 ---
 import { copy } from '../data/site';
-import { switchHref } from '../lib/i18n';
+import { switchHref, stripLocale } from '../lib/i18n';
 import type { Locale } from '../lib/i18n';
 
 interface Props {
@@ -11,13 +11,20 @@ const { locale, current } = Astro.props;
 const t = copy[locale];
 const is404 = /\/404$/.test(Astro.url.pathname.replace(/\/$/, ''));
 const switchTo = is404 ? (locale === 'zh' ? '/' : '/zh/') : switchHref(Astro.url.pathname, locale);
+const norm = (p: string) => p.replace(/\/$/, '');
+const cur = norm(stripLocale(Astro.url.pathname));
+const isActive = (href: string) => {
+  if (href.includes('#')) return false;
+  const target = norm(stripLocale(href));
+  return target === '' ? cur === '' : cur === target || cur.startsWith(target + '/');
+};
 ---
 <header class="nav">
   <div class="container nav-inner">
     <a class="brand" href={locale === 'en' ? '/' : '/zh/'}>{t.name}</a>
     <nav class="links" aria-label={locale === 'zh' ? '主导航' : 'Main navigation'}>
       {t.nav.map((item) => (
-        <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
           {item.label}
         </a>
       ))}

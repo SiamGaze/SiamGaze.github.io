@@ -1,5 +1,6 @@
 ---
 import PaperRow from '../PaperRow.astro';
+import Breadcrumb from '../Breadcrumb.astro';
 import { getCollection } from 'astro:content';
 import { researchPlan } from '../../data/research';
 import type { Locale } from '../../lib/i18n';
@@ -14,6 +15,7 @@ const years = [...new Set(papers.map((p) => p.data.year))];
 ---
 <header class="hero">
   <div class="container">
+    <Breadcrumb items={[{ label: locale === 'zh' ? '首页' : 'Home', href: locale === 'zh' ? '/zh/' : '/' }, { label: locale === 'zh' ? '研究' : 'Research' }]} />
     <p class="kicker">{t.kicker}</p>
     <h1>{t.title}</h1>
     <p class="lede">{t.lede}</p>

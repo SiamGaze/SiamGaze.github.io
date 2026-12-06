@@ -9,9 +9,21 @@ interface Props {
 }
 const { locale, year = new Date().getFullYear(), note } = Astro.props;
 const t = copy[locale];
+const prefix = locale === 'zh' ? '/zh' : '';
+const links = [
+  { label: t.nav[0].label, href: `${prefix}/work/` },
+  { label: t.nav[1].label, href: `${prefix}/research/` },
+  { label: t.nav[2].label, href: `${prefix}/notes/` },
+  { label: t.nav[3].label, href: `${prefix}/about/` },
+  { label: t.labels.external, href: `${prefix}/links/` },
+  { label: t.social.find((s) => s.href.startsWith('mailto'))?.label ?? 'Email', href: 'mailto:ghwuatxh@gmail.com' },
+];
 ---
 <footer class="footer">
   <div class="container">
+    <nav class="foot-nav" aria-label={locale === 'zh' ? '站点导航' : 'Site navigation'}>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
     <p>© {year} {t.name} · {note ?? t.labels.footerNote}</p>
   </div>
 </footer>
@@ -19,11 +31,28 @@ const t = copy[locale];
 <style>
   .footer {
     border-top: 1px solid var(--line);
-    padding: 24px 0;
+    padding: 32px 0 24px;
     color: var(--ink-3);
     font-size: 11.5px;
     letter-spacing: 0.02em;
   }
+
+  .foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .foot-nav a {
+    color: var(--ink-3);
+    transition: color 0.2s;
+  }
+
+  .foot-nav a:hover { color: var(--accent); }
 
   .footer p {
     text-align: center;

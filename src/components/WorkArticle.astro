@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumb from './Breadcrumb.astro';
 import type { CollectionEntry } from 'astro:content';
 import { copy } from '../data/site';
 import { withLocale } from '../lib/i18n';
@@ -19,6 +20,15 @@ const href = (id: string) => withLocale(locale, `/work/${id}/`);
 ---
 <Base locale={locale} title={title} description={summary}>
   <article class="article">
+    <div class="breadcrumb-wrap">
+      <Breadcrumb
+        items={[
+        { label: locale === 'zh' ? '首页' : 'Home', href: locale === 'zh' ? '/zh/' : '/' },
+        { label: t.nav[0].label, href: locale === 'zh' ? '/zh/work/' : '/work/' },
+          { label: title },
+        ]}
+      />
+    </div>
     <header class="head">
       <p class="meta">{role} · {year}{team ? ` · ${team}` : ''}</p>
       <h1>{title}</h1>
@@ -51,8 +61,13 @@ const href = (id: string) => withLocale(locale, `/work/${id}/`);
 
 <style>
   .article {
-    padding-top: 64px;
+    padding-top: 56px;
     padding-bottom: var(--section-y);
+  }
+
+  .breadcrumb-wrap {
+    max-width: 780px;
+    margin: 0 auto;
   }
 
   .head {

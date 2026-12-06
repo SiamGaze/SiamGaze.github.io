@@ -1,6 +1,7 @@
 ---
 import { existsSync } from 'node:fs';
 import SectionHead from '../SectionHead.astro';
+import Breadcrumb from '../Breadcrumb.astro';
 import { copy } from '../../data/site';
 import type { Locale } from '../../lib/i18n';
 
@@ -13,6 +14,7 @@ const hasCv = existsSync('public/cv.pdf');
 ---
 <section class="section">
   <div class="container narrow">
+    <Breadcrumb items={[{ label: locale === 'zh' ? '首页' : 'Home', href: locale === 'zh' ? '/zh/' : '/' }, { label: t.nav[3].label }]} />
     <SectionHead as="h1" no="01" title={t.sections.about.title} />
     {t.about.paragraphs.map((p) => <p class="para">{p}</p>)}
     <div class="actions">
@@ -23,6 +25,15 @@ const hasCv = existsSync('public/cv.pdf');
       )}
       <a class="btn btn-ghost" href={locale === 'zh' ? '/zh/work/' : '/work/'}>{t.labels.viewProjects}</a>
     </div>
+    <p class="more">
+      <a href={locale === 'zh' ? '/zh/research/' : '/research/'}>{t.nav[1].label}</a>
+      <span aria-hidden="true">·</span>
+      <a href={locale === 'zh' ? '/zh/notes/' : '/notes/'}>{t.nav[2].label}</a>
+      <span aria-hidden="true">·</span>
+      <a href={locale === 'zh' ? '/zh/links/' : '/links/'}>{t.labels.external}</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:ghwuatxh@gmail.com">{t.social.find((s) => s.href.startsWith('mailto'))?.label ?? 'Email'}</a>
+    </p>
   </div>
 </section>
 
@@ -142,6 +153,20 @@ const hasCv = existsSync('public/cv.pdf');
     gap: 12px;
     margin-top: 24px;
   }
+
+  .more {
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+
+  .more a { color: var(--ink-3); }
+  .more a:hover { color: var(--accent); }
 
   .timeline {
     list-style: none;
