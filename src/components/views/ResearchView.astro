@@ -152,8 +152,7 @@ const years = [...new Set(papers.map((p) => p.data.year))];
         {t.phases.map((p) => (
           <div class="phase">
             <div class="phase-top"><span class="phase-id">{p.id}</span><span class="phase-window">{p.window}</span></div>
-            <h3>{p.name}</h3>
-            <p class="phase-focus">{p.focus}</p>
+            <div class="phase-main"><h3>{p.name}</h3><p class="phase-focus">{p.focus}</p></div>
             <div class="phase-foot"><span class="gate">{p.gate}</span><span class="deliverable">{p.deliverable}</span></div>
           </div>
         ))}
@@ -284,12 +283,13 @@ const years = [...new Set(papers.map((p) => p.data.year))];
     color: var(--ink-2);
   }
   .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px 48px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 48px;
     margin-top: 36px;
     padding-top: 20px;
     border-top: 1px solid var(--line);
+    max-width: 980px;
   }
   .meta dt {
     font-family: var(--font-mono);
@@ -459,7 +459,7 @@ const years = [...new Set(papers.map((p) => p.data.year))];
     padding-top: 3px;
   }
   .stack-row.base .stack-code { color: var(--accent); }
-  .stack-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
+  .stack-head { display: grid; gap: 3px; }
   .stack-head h3 { font-size: 16px; }
   .gate {
     font-family: var(--font-mono);
@@ -474,11 +474,12 @@ const years = [...new Set(papers.map((p) => p.data.year))];
   .pillar {
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr);
-    gap: 20px;
+    gap: 6px 20px;
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
-  .pillar-code { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); padding-top: 3px; }
+  .pillar-code { grid-column: 1; grid-row: 1 / span 2; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); padding-top: 3px; }
+  .pillar h3, .pillar p { grid-column: 2; }
   .pillar h3 { font-size: 15px; margin-bottom: 4px; }
   .pillar p { font-size: 12.5px; color: var(--ink-2); line-height: 1.8; margin: 0; }
   .invariants { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
@@ -490,15 +491,22 @@ const years = [...new Set(papers.map((p) => p.data.year))];
   .budget-item strong { font-family: var(--font-mono); font-size: 12.5px; font-weight: 400; color: var(--ink); }
   .rule { margin-top: 18px; padding: 16px 20px; border-left: 2px solid var(--ink); font-size: 13px; color: var(--ink-2); line-height: 1.8; }
 
-  .roadmap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-  .phase { border: 1px solid var(--line); padding: 16px; display: grid; gap: 8px; align-content: start; }
-  .phase-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .roadmap { display: grid; border-top: 1px solid var(--line); margin-top: 8px; }
+  .phase {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 240px;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .phase-top { display: grid; gap: 3px; }
   .phase-id { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
-  .phase-window { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
-  .phase h3 { font-size: 14px; line-height: 1.45; }
-  .phase-focus { font-size: 11.5px; color: var(--ink-2); line-height: 1.7; }
-  .phase-foot { margin-top: 4px; display: grid; gap: 4px; }
-  .deliverable { font-size: 10.5px; color: var(--ink-3); line-height: 1.6; }
+  .phase-window { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  .phase-main h3 { font-size: 15px; line-height: 1.45; margin-bottom: 4px; }
+  .phase-focus { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+  .phase-foot { display: grid; gap: 5px; align-content: start; }
+  .deliverable { font-size: 11px; color: var(--ink-3); line-height: 1.6; }
 
   .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .level { background: var(--paper); padding: 20px; display: grid; gap: 6px; align-content: start; }
@@ -576,8 +584,9 @@ const years = [...new Set(papers.map((p) => p.data.year))];
     line-height: 1.8;
   }
 
-  @media (max-width: 1080px) {
-    .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 1180px) {
+    .phase { grid-template-columns: 120px minmax(0, 1fr); }
+    .phase-foot { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 18px; }
     .budget { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 900px) {
@@ -587,9 +596,12 @@ const years = [...new Set(papers.map((p) => p.data.year))];
     .clusters { grid-template-columns: 1fr; }
     .levels { grid-template-columns: 1fr; }
     .hero { padding: 64px 0 40px; }
+    .meta { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 600px) {
-    .roadmap { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; gap: 8px; }
+    .phase-foot { grid-column: 1; }
+    .meta { grid-template-columns: 1fr; }
     .stack-row, .pillar { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
   }
 </style>
