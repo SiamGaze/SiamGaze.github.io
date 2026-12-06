@@ -19,9 +19,9 @@ const html = `<!doctype html>
 </style></head>
 <body>
   <div>
-    <div class="kicker">具身智能 · 世界模型 · 仿真数据</div>
-    <h1>用世界模型和<span class="em">仿真</span><br>给具身智能造数据</h1>
-    <p class="lede">从数据系统到世界模型，再到仿真数据产线。</p>
+    <div class="kicker">具身智能 · 世界模型 · 递归自我改进</div>
+    <h1>给具身智能造数据，<br>走向递归<span class="em">自我改进</span></h1>
+    <p class="lede">从数据系统到世界模型，再到仿真数据产线与递归自我改进研究。</p>
   </div>
   <div class="line"></div>
   <div class="foot"><span>wgh · 个人主页</span><span>121 篇论文库 / 267 项调研 / 8 子文档</span></div>

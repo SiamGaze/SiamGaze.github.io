@@ -66,10 +66,10 @@ export interface SiteCopy {
 
 const zh: SiteCopy = {
   name: 'wgh',
-  role: '具身智能 · 世界模型 · 仿真数据',
-  title: 'wgh · 给具身智能造数据',
+  role: '具身智能 · 世界模型 · 递归自我改进',
+  title: 'wgh · 给具身智能造数据，走向递归自我改进',
   description:
-    '用世界模型和仿真给具身智能造数据：从世界基座模型数据系统起步，做过世界模型项目工程化，现在做具身仿真数据产线。',
+    '从世界基座模型的数据系统起步，把世界模型项目推到工程化，现在做具身仿真数据产线；研究计划是层次化具身 RSI（递归自我改进），由独立评测判定。',
   nav: [
     { label: '项目', href: '/zh/work/' },
     { label: '研究', href: '/zh/research' },
@@ -90,9 +90,9 @@ const zh: SiteCopy = {
   },
   researchCta: '查看研究',
   hero: {
-    kicker: '具身智能 · 世界模型 · 仿真数据',
-    title: '用世界模型和<em>仿真</em><br>给具身智能造数据',
-    lede: '从世界基座模型的数据系统起步，把世界模型项目从研究推到工程化，现在负责具身仿真数据产线。',
+    kicker: '具身智能 · 世界模型 · 递归自我改进',
+    title: '给具身智能造数据，<br>走向<em>递归自我改进</em>',
+    lede: '从世界基座模型的数据系统起步，把世界模型项目从研究推到工程化，现在负责具身仿真数据产线。研究计划是层次化具身 RSI：让系统逐步学会改进自己的学习与研究机制，并由独立评测判定。',
     facts: [
       { value: '14', unit: '个月', label: '一条数据主线的跨度' },
       { value: '121', unit: '篇', label: '世界模型论文库（9 类）' },
@@ -110,7 +110,7 @@ const zh: SiteCopy = {
   },
   about: {
     paragraphs: [
-      '主线只有一条：让模型拿到足够多、足够真实的训练数据。',
+      '主线只有一条：让具身系统拿到足够真实的数据，并逐步学会改进自己。',
       '从大模型的数据系统起步，把世界模型项目从研究推到工程化，再转到具身智能做仿真数据产线。',
       '技术上能下沉到仿真引擎、数据管线和评测体系；协作上把任务拆分、周报与打分制这套机制搭起来。',
     ],
@@ -176,10 +176,10 @@ const zh: SiteCopy = {
 
 const en: SiteCopy = {
   name: 'wgh',
-  role: 'Embodied AI · World Models · Simulation Data',
-  title: 'wgh · Data for Embodied AI',
+  role: 'Embodied AI · World Models · Recursive Self-Improvement',
+  title: 'wgh · From data to embodied recursive self-improvement',
   description:
-    'Building data for embodied AI with world models and simulation: from data systems, through a world-model project, to a simulation data pipeline.',
+    'From data systems for foundation models, through a world-model project in engineering, to a simulation data pipeline for embodied AI. Research plan: Hierarchical Embodied RSI, judged by an independent evaluator.',
   nav: [
     { label: 'Work', href: '/work/' },
     { label: 'Research', href: '/research' },
@@ -200,9 +200,9 @@ const en: SiteCopy = {
   },
   researchCta: 'Explore research',
   hero: {
-    kicker: 'Embodied AI · World Models · Simulation Data',
-    title: 'Building data for embodied AI<br>with world models and <em>simulation</em>',
-    lede: 'Started from data systems for foundation models, took a world-model project from research to engineering, now building a simulation data pipeline for embodied AI.',
+    kicker: 'Embodied AI · World Models · Recursive Self-Improvement',
+    title: 'Building data for embodied AI,<br>toward recursive <em>self-improvement</em>',
+    lede: 'Started with data systems for foundation models, took a world-model project from research to engineering, and now build a simulation data pipeline for embodied AI. Research plan: Hierarchical Embodied RSI — systems that progressively learn to improve their own learning and research mechanisms, judged by an independent evaluator.',
     facts: [
       { value: '14', unit: 'months', label: 'On one data thread' },
       { value: '121', unit: 'papers', label: 'World-model reading library (9 tracks)' },
@@ -228,7 +228,7 @@ const en: SiteCopy = {
   },
   about: {
     paragraphs: [
-      'One thread: getting models enough, and realistic enough, training data.',
+      'One thread: getting embodied systems realistic enough data — and helping them learn to improve themselves.',
       'From data engineering for foundation models, to making a world-model project shippable, to a simulation data pipeline for embodied AI.',
       'I go deep on simulation engines, data pipelines and evaluation, and build the task/review/scoring mechanisms that keep projects moving.',
     ],
