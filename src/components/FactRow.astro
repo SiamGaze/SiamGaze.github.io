@@ -1,0 +1,74 @@
+---
+import type { Fact } from '../lib/types';
+
+interface Props {
+  items: readonly Fact[];
+}
+const { items } = Astro.props;
+---
+<dl class="facts" data-reveal>
+  {items.map((f) => (
+    <div class="fact">
+      <dt>
+        <span class="value">{f.value}</span>{f.unit && <span class="unit">{f.unit}</span>}
+      </dt>
+      <dd>{f.label}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fact {
+    padding: 20px 24px;
+    border-right: 1px solid var(--line);
+  }
+
+  .fact:last-child {
+    border-right: 0;
+  }
+
+  .value {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .unit {
+    margin-left: 4px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  dt {
+    margin: 0 0 2px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 900px) {
+    .facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fact:nth-child(2) {
+      border-right: 0;
+    }
+
+    .fact:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

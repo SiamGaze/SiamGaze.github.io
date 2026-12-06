@@ -1,0 +1,23 @@
+/* 仅 /notes 区：对齐主站的衬线标题与 2px 圆角（施工记录 deviation D-1） */
+:root {
+  --sl-search-corners: 2px;
+}
+
+main h1,
+.sl-markdown-content :is(h2, h3, h4) {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+.pagination-links a {
+  border-radius: 2px;
+}
+
+.sl-markdown-content :is(p, li) {
+  line-height: 1.85;
+}
+
+/* 搜索按钮沿用 Starlight 默认 0.5rem 圆角，收窄到 2px 以对齐主站 */
+button[data-open-modal] {
+  border-radius: 2px;
+}

@@ -1,0 +1,95 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { copy } from '../data/site';
+import { htmlLang, ogLocale, withLocale } from '../lib/i18n';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  image?: string;
+  wide?: boolean;
+}
+const { locale, title, description, image = '/og.png', wide = false } = Astro.props;
+const t = copy[locale];
+
+const currentPath = Astro.url.pathname;
+const canonical = new URL(currentPath, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const fullTitle = title ? `${title} · ${t.name}` : t.title;
+const pageDescription = description ?? t.description;
+const isHome = currentPath === '/' || currentPath === '/en/';
+
+const is404Path = /\/404$/.test(currentPath.replace(/\/$/, ''));
+const zhHref = new URL(is404Path ? '/' : withLocale('zh', currentPath), Astro.site);
+const enHref = new URL(is404Path ? '/en/' : withLocale('en', currentPath), Astro.site);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t.name,
+  jobTitle: locale === 'zh' ? '机器人系统工程师' : 'Robotics Systems Engineer',
+  url: Astro.site?.toString(),
+  sameAs: t.social.map((s) => s.href),
+  knowsAbout:
+    locale === 'zh'
+      ? ['具身智能', '机器人系统', '训练基础设施', '仿真到真机']
+      : ['Embodied AI', 'Robotics Systems', 'Training Infrastructure', 'Sim-to-Real'],
+};
+---
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="zh-CN" href={zhHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={zhHref} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:locale:alternate" content={ogLocale[locale === 'zh' ? 'en' : 'zh']} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {isHome && <link rel="sitemap" href="/sitemap-index.xml" />}
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{locale === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+    <Nav locale={locale} />
+    <main id="main" class={wide ? 'container wide' : ''}>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <!-- Cloudflare Web Analytics：无 Cookie；token 上线前替换（施工方案 §9.7） -->
+    <script
+      type="module"
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token":"CF_WEB_ANALYTICS_TOKEN_PLACEHOLDER"}'
+    ></script>
+    <script is:inline>
+      const els = document.querySelectorAll('[data-reveal]');
+      if (els.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

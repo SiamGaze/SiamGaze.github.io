@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siamgaze.github.io/sitemap-index.xml

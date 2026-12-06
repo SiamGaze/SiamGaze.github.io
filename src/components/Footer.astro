@@ -1,0 +1,31 @@
+---
+import { copy } from '../data/site';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  year?: number;
+  note?: string;
+}
+const { locale, year = new Date().getFullYear(), note } = Astro.props;
+const t = copy[locale];
+---
+<footer class="footer">
+  <div class="container">
+    <p>© {year} {t.name} · {note ?? t.labels.footerNote}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+    color: var(--ink-3);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .footer p {
+    text-align: center;
+  }
+</style>

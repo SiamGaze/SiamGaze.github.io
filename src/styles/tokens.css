@@ -1,0 +1,40 @@
+/* tokens.css — 只放设计变量与字体；主站与 /notes（Starlight）共用 */
+:root {
+  /* 主站调色板（对比度实测见施工方案 §5.1） */
+  --ink: #15171a;
+  --ink-2: #4c5158;
+  --ink-3: #6b7178;
+  --paper: #faf9f5;
+  --card: #ffffff;
+  --line: #e3e0d8;
+  --accent: #0f6b5c;
+  --accent-2: #b4712a;
+
+  /* 字体 */
+  --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  /* 字号与栅格 */
+  --h1: clamp(38px, 6.2vw, 68px);
+  --container: 1100px;
+  --gutter: 32px;
+  --section-y: 88px;
+
+  /* Starlight 主题映射：让 /notes 与主站同一套色与字 */
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent);
+  --sl-color-bg: var(--paper);
+  --sl-color-bg-nav: var(--paper);
+  --sl-color-text: var(--ink);
+  --sl-color-hairline: var(--line);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-y: 56px;
+    --gutter: 20px;
+  }
+}

@@ -1,0 +1,32 @@
+---
+import SectionHead from '../SectionHead.astro';
+import WorkRow from '../WorkRow.astro';
+import { getCollection } from 'astro:content';
+import { copy } from '../../data/site';
+import { withLocale } from '../../lib/i18n';
+import type { Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const collection = locale === 'zh' ? 'work' : 'workEn';
+const works = (await getCollection(collection, (e) => import.meta.env.DEV || !e.data.draft)).sort(
+  (a, b) => b.data.year - a.data.year,
+);
+---
+<section class="section">
+  <div class="container">
+    <SectionHead as="h1" no="01" title={t.labels.allProjects} note={`${works.length}`} />
+    {works.map((w, i) => (
+      <WorkRow
+        index={i + 1}
+        title={w.data.title}
+        result={w.data.summary}
+        tags={w.data.stack}
+        href={withLocale(locale, `/work/${w.id}/`)}
+      />
+    ))}
+  </div>
+</section>

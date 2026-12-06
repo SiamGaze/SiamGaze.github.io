@@ -1,0 +1,65 @@
+---
+import type { LinkRowProps } from '../lib/types';
+
+interface Props extends LinkRowProps {}
+const { platform, title, year, href } = Astro.props;
+---
+<a class="link-row" href={href} target="_blank" rel="noopener noreferrer" data-reveal>
+  <span class="platform">{platform}</span>
+  <span class="title">{title}</span>
+  {year && <span class="year">{year}</span>}
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .link-row {
+    display: grid;
+    grid-template-columns: 88px 1fr auto auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .link-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .platform {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+
+  .title {
+    font-size: 15px;
+  }
+
+  .year {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .arrow {
+    color: var(--ink-2);
+    transition: transform 0.2s;
+  }
+
+  .link-row:hover .arrow {
+    transform: translateX(3px);
+    color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .link-row {
+      grid-template-columns: 72px 1fr;
+    }
+
+    .year,
+    .arrow {
+      display: none;
+    }
+  }
+</style>

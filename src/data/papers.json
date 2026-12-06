@@ -1,0 +1,50 @@
+[
+  {
+    "id": "world-model-reading-library",
+    "title": "世界模型论文库：121 篇 / 9 类",
+    "titleEn": "World-model reading library: 121 papers, 9 tracks",
+    "authors": [
+      "wgh"
+    ],
+    "venue": "知识库整理",
+    "venueEn": "Reading library",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "real2sim-survey",
+    "title": "Real-to-Sim 项目调研：267 个项目、7 层价值链",
+    "titleEn": "Real-to-Sim survey: 267 projects, 7-layer value chain",
+    "authors": [
+      "wgh"
+    ],
+    "venue": "调研报告",
+    "venueEn": "Survey report",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "simulation-docs-v21",
+    "title": "仿真平台文档体系 v2.1：8 子文档 / 30 节架构准则",
+    "titleEn": "Simulation platform docs v2.1: 8 sub-docs, 30 rules",
+    "authors": [
+      "wgh"
+    ],
+    "venue": "工程文档",
+    "venueEn": "Engineering docs",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "world-model-eval",
+    "title": "世界模型评测框架：数据 / 模型 / 评测三类指标",
+    "titleEn": "World-model evaluation: data / model / evaluation metrics",
+    "authors": [
+      "wgh"
+    ],
+    "venue": "评测体系",
+    "venueEn": "Evaluation framework",
+    "year": 2026,
+    "featured": true
+  }
+]

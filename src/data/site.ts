@@ -1,0 +1,208 @@
+import type { Locale } from '../lib/i18n';
+
+export interface Fact {
+  value: string;
+  unit?: string;
+  label: string;
+}
+
+export interface Cta {
+  label: string;
+  href: string;
+}
+
+export interface SiteCopy {
+  name: string;
+  role: string;
+  title: string;
+  description: string;
+  nav: { label: string; href: string }[];
+  switchLabel: string;
+  social: { label: string; href: string }[];
+  hero: {
+    kicker: string;
+    title: string;
+    lede: string;
+    facts: readonly Fact[];
+    primary: Cta;
+    secondary: Cta;
+  };
+  sections: {
+    work: { no: string; title: string; note?: string };
+    papers: { no: string; title: string; note?: string };
+    notes: { no: string; title: string; note?: string };
+    about: { no: string; title: string };
+  };
+  about: {
+    paragraphs: string[];
+    timeline: { year: string; text: string }[];
+  };
+  contact: { cta: string };
+  labels: {
+    allProjects: string;
+    allPapers: string;
+    papersCount: (n: number) => string;
+    downloadCv: string;
+    requestCv: string;
+    viewProjects: string;
+    backHome: string;
+    readNotes: string;
+    prev: string;
+    next: string;
+    stack: string;
+    external: string;
+    notFoundLead: string;
+    contactFallback: string;
+    footerNote: string;
+  };
+}
+
+const zh: SiteCopy = {
+  name: 'wgh',
+  role: '具身智能 · 世界模型 · 仿真数据',
+  title: 'wgh · 给具身智能造数据',
+  description:
+    '用世界模型和仿真给具身智能造数据：从世界基座模型数据系统起步，做过世界模型项目工程化，现在做具身仿真数据产线。',
+  nav: [
+    { label: '项目', href: '/#work' },
+    { label: '研究', href: '/#papers' },
+    { label: '笔记', href: '/#notes' },
+    { label: '关于', href: '/#about' },
+    { label: '联系', href: '/#contact' },
+  ],
+  switchLabel: 'EN',
+  social: [
+    { label: 'GitHub', href: 'https://github.com/SiamGaze' },
+    { label: '邮箱', href: 'mailto:ghwuatxh@gmail.com' },
+  ],
+  hero: {
+    kicker: '具身智能 · 世界模型 · 仿真数据',
+    title: '用世界模型和<em>仿真</em><br>给具身智能造数据',
+    lede: '从世界基座模型的数据系统起步，把世界模型项目从研究推到工程化，现在负责具身仿真数据产线。',
+    facts: [
+      { value: '14', unit: '个月', label: '一条数据主线的跨度' },
+      { value: '121', unit: '篇', label: '世界模型论文库（9 类）' },
+      { value: '267', unit: '个', label: 'Real-to-Sim 项目调研' },
+      { value: '8', unit: '子文档', label: '仿真平台文档体系（30 节准则）' },
+    ],
+    primary: { label: '看项目', href: '/work' },
+    secondary: { label: '邮件联系', href: 'mailto:ghwuatxh@gmail.com' },
+  },
+  sections: {
+    work: { no: '01', title: '代表项目', note: '每个案例都按「问题 — 做法 — 结果」写。' },
+    papers: { no: '02', title: '研究与知识库', note: '调研、评测体系与工程文档，都是可复用的资产。' },
+    notes: { no: '03', title: '笔记' },
+    about: { no: '04', title: '关于' },
+  },
+  about: {
+    paragraphs: [
+      '主线只有一条：让模型拿到足够多、足够真实的训练数据。',
+      '从大模型的数据系统起步，把世界模型项目从研究推到工程化，再转到具身智能做仿真数据产线。',
+      '技术上能下沉到仿真引擎、数据管线和评测体系；协作上把任务拆分、周报与打分制这套机制搭起来。',
+    ],
+    timeline: [
+      { year: '2025 Q4', text: '数据系统：数据构建、加载与治理' },
+      { year: '2026 H1', text: '世界模型工程化：评测体系 + 打分制' },
+      { year: '2026 Q3', text: '具身智能：仿真平台与数据产线 0→1' },
+      { year: '2026 Q4', text: '动作条件世界模型 + 工业场景落地' },
+    ],
+  },
+  contact: { cta: '数据闭环、仿真平台或世界模型的问题，直接发邮件。' },
+  labels: {
+    allProjects: '项目案例',
+    allPapers: '研究与知识库',
+    papersCount: (n) => `共 ${n} 项：调研、评测与工程文档。`,
+    downloadCv: '下载 CV',
+    requestCv: '邮件索取 CV',
+    viewProjects: '看项目',
+    backHome: '返回首页',
+    readNotes: '读笔记',
+    prev: '上一篇',
+    next: '下一篇',
+    stack: '技术栈',
+    external: '外部内容',
+    notFoundLead: '可能是链接过期，或者地址拼错了。',
+    contactFallback: '找不到的话，发邮件给我：',
+    footerNote: '用 Astro 构建 · 内容以 Markdown 维护',
+  },
+};
+
+const en: SiteCopy = {
+  name: 'wgh',
+  role: 'Embodied AI · World Models · Simulation Data',
+  title: 'wgh · Data for Embodied AI',
+  description:
+    'Building data for embodied AI with world models and simulation: from data systems, through a world-model project, to a simulation data pipeline.',
+  nav: [
+    { label: 'Work', href: '/en/#work' },
+    { label: 'Research', href: '/en/#papers' },
+    { label: 'Notes', href: '/en/#notes' },
+    { label: 'About', href: '/en/#about' },
+    { label: 'Contact', href: '/en/#contact' },
+  ],
+  switchLabel: '中文',
+  social: [
+    { label: 'GitHub', href: 'https://github.com/SiamGaze' },
+    { label: 'Email', href: 'mailto:ghwuatxh@gmail.com' },
+  ],
+  hero: {
+    kicker: 'Embodied AI · World Models · Simulation Data',
+    title: 'Building data for embodied AI<br>with world models and <em>simulation</em>',
+    lede: 'Started from data systems for foundation models, took a world-model project from research to engineering, now building a simulation data pipeline for embodied AI.',
+    facts: [
+      { value: '14', unit: 'months', label: 'On one data thread' },
+      { value: '121', unit: 'papers', label: 'World-model reading library (9 tracks)' },
+      { value: '267', unit: 'projects', label: 'Real-to-Sim survey' },
+      { value: '8', unit: 'docs', label: 'Simulation docs (30 architecture rules)' },
+    ],
+    primary: { label: 'See work', href: '/en/work' },
+    secondary: { label: 'Email me', href: 'mailto:ghwuatxh@gmail.com' },
+  },
+  sections: {
+    work: {
+      no: '01',
+      title: 'Selected work',
+      note: 'Every case follows problem — approach — result.',
+    },
+    papers: {
+      no: '02',
+      title: 'Research & knowledge',
+      note: 'Surveys, evaluation frameworks and engineering docs built to be reused.',
+    },
+    notes: { no: '03', title: 'Notes' },
+    about: { no: '04', title: 'About' },
+  },
+  about: {
+    paragraphs: [
+      'One thread: getting models enough, and realistic enough, training data.',
+      'From data engineering for foundation models, to making a world-model project shippable, to a simulation data pipeline for embodied AI.',
+      'I go deep on simulation engines, data pipelines and evaluation, and build the task/review/scoring mechanisms that keep projects moving.',
+    ],
+    timeline: [
+      { year: '2025 Q4', text: 'Data systems: building, loading, governance' },
+      { year: '2026 H1', text: 'World-model project: evaluation + scoring' },
+      { year: '2026 Q3', text: 'Embodied AI: sim platform & data pipeline 0→1' },
+      { year: '2026 Q4', text: 'Action-conditioned world model + industrial rollout' },
+    ],
+  },
+  contact: { cta: 'Questions on data loops, simulation platforms or world models? Email me.' },
+  labels: {
+    allProjects: 'Case studies',
+    allPapers: 'Research & knowledge',
+    papersCount: (n) => `${n} items: surveys, evaluation and engineering docs.`,
+    downloadCv: 'Download CV',
+    requestCv: 'Request CV by email',
+    viewProjects: 'See work',
+    backHome: 'Back home',
+    readNotes: 'Read notes',
+    prev: 'Previous',
+    next: 'Next',
+    stack: 'Stack',
+    external: 'External writing',
+    notFoundLead: 'The link may be outdated, or the address is mistyped.',
+    contactFallback: 'Still stuck? Email me at ',
+    footerNote: 'Built with Astro · content in Markdown',
+  },
+};
+
+export const copy: Record<Locale, SiteCopy> = { zh, en };

@@ -1,0 +1,44 @@
+---
+import type { NoteCardProps } from '../lib/types';
+
+interface Props extends NoteCardProps {}
+const { index, title, excerpt, href } = Astro.props;
+const no = String(index).padStart(2, '0');
+---
+<a class="note-card" href={href} data-reveal>
+  <span class="no" aria-hidden="true">{no}</span>
+  <span class="title">{title}</span>
+  <span class="excerpt">{excerpt}</span>
+</a>
+
+<style>
+  .note-card {
+    display: grid;
+    gap: 6px;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--ink);
+    transition: transform 0.2s;
+  }
+
+  .note-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .no {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+  }
+
+  .title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .excerpt {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+</style>

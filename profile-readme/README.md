@@ -1,0 +1,30 @@
+# Profile README（复制到 `<username>/<username>` 仓库的 README.md）
+
+> 这是 `github.com/<username>` 的门牌页，不参与站点构建。站点：https://siamgaze.github.io
+
+### wgh · 具身智能 / 世界模型 / 仿真数据
+
+用世界模型和仿真给具身智能造数据。从世界基座模型的数据系统起步，把世界模型项目从研究推到工程化，现在负责具身仿真数据产线。
+
+- 现在：[世界模型项目工程化](https://siamgaze.github.io/work/world-model-engineering/)（评测体系 + 40/30/30 打分制）
+- 项目：[仿真平台与数据产线 0→1](https://siamgaze.github.io/work/simulation-data-pipeline/) · [动作条件世界模型](https://siamgaze.github.io/work/acwm-industrial/)
+- 研究：[研究与知识库](https://siamgaze.github.io/papers/)（121 篇论文库 / 267 项调研）
+- 笔记：[本站笔记](https://siamgaze.github.io/notes/)
+- 联系：ghwuatxh@gmail.com
+
+<details>
+<summary><b>English</b></summary>
+
+### wgh · Embodied AI / World Models / Simulation Data
+
+Building data for embodied AI with world models and simulation. From data systems for foundation models, through making a world-model project shippable, to a simulation data pipeline for embodied AI.
+
+- Now: [Making a world-model project shippable](https://siamgaze.github.io/en/work/world-model-engineering/) (evaluation + 40/30/30 scoring)
+- Work: [Simulation platform & data pipeline 0→1](https://siamgaze.github.io/en/work/simulation-data-pipeline/) · [Action-conditioned world models](https://siamgaze.github.io/en/work/acwm-industrial/)
+- Research: [Research & knowledge](https://siamgaze.github.io/en/papers/)
+- Notes: [Notes](https://siamgaze.github.io/en/notes/)
+- Contact: ghwuatxh@gmail.com
+
+</details>
+
+> 更完整的项目背景与案例见 [个人主页](https://siamgaze.github.io)。

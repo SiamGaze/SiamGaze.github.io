@@ -1,0 +1,48 @@
+---
+import SectionHead from '../SectionHead.astro';
+import PaperRow from '../PaperRow.astro';
+import { getCollection } from 'astro:content';
+import { copy } from '../../data/site';
+import type { Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const papers = (await getCollection('papers')).sort((a, b) => b.data.year - a.data.year);
+const years = [...new Set(papers.map((p) => p.data.year))];
+---
+<section class="section">
+  <div class="container">
+    <SectionHead as="h1" no="01" title={t.labels.allPapers} note={t.labels.papersCount(papers.length)} />
+    {years.map((y) => (
+      <div class="group">
+        <h2 class="year">{y}</h2>
+        {papers
+          .filter((p) => p.data.year === y)
+          .map((p) => (
+            <PaperRow
+              title={locale === 'zh' ? p.data.title : (p.data.titleEn ?? p.data.title)}
+              venue={locale === 'zh' ? p.data.venue : (p.data.venueEn ?? p.data.venue)}
+              href={p.data.url}
+            />
+          ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .group {
+    margin-bottom: 40px;
+  }
+
+  .year {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+</style>

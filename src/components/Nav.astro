@@ -1,0 +1,90 @@
+---
+import { copy } from '../data/site';
+import { switchHref } from '../lib/i18n';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  current?: string;
+}
+const { locale, current } = Astro.props;
+const t = copy[locale];
+const is404 = /\/404$/.test(Astro.url.pathname.replace(/\/$/, ''));
+const switchTo = is404 ? (locale === 'zh' ? '/en/' : '/') : switchHref(Astro.url.pathname, locale);
+---
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href={locale === 'zh' ? '/' : '/en/'}>{t.name}</a>
+    <nav class="links" aria-label={locale === 'zh' ? '主导航' : 'Main navigation'}>
+      {t.nav.map((item) => (
+        <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <a class="lang-switch" href={switchTo} hreflang={locale === 'zh' ? 'en' : 'zh-CN'} aria-label={locale === 'zh' ? 'Switch to English' : '切换到中文'}>
+        {t.switchLabel}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in oklab, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    gap: 24px;
+  }
+
+  .brand {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  .lang-switch {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+
+  .lang-switch:hover {
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .links a:not(.lang-switch) {
+      display: none;
+    }
+
+    .links {
+      gap: 0;
+    }
+  }
+</style>

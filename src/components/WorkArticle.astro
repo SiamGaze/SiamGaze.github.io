@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import type { CollectionEntry } from 'astro:content';
+import { copy } from '../data/site';
+import { withLocale } from '../lib/i18n';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'work'> | CollectionEntry<'workEn'>;
+  prev: CollectionEntry<'work'> | CollectionEntry<'workEn'> | null;
+  next: CollectionEntry<'work'> | CollectionEntry<'workEn'> | null;
+  Content: any;
+}
+const { locale, entry, prev, next, Content } = Astro.props;
+const t = copy[locale];
+const { title, summary, role, year, team, metrics, stack } = entry.data;
+const href = (id: string) => withLocale(locale, `/work/${id}/`);
+---
+<Base locale={locale} title={title} description={summary}>
+  <article class="article">
+    <header class="head">
+      <p class="meta">{role} · {year}{team ? ` · ${team}` : ''}</p>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <ul class="metrics">
+        {metrics.map((m) => (
+          <li>
+            <span class="value">{m.value}</span>
+            <span class="label">{m.label}</span>
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <div class="content">
+      <Content />
+    </div>
+
+    <div class="stack">
+      <span class="stack-label">{t.labels.stack}</span>
+      {stack.map((s) => <span>{s}</span>)}
+    </div>
+
+    <nav class="pager" aria-label={locale === 'zh' ? '案例导航' : 'Case navigation'}>
+      {prev ? <a href={href(prev.id)}>← {prev.data.title}</a> : <span />}
+      {next ? <a class="next" href={href(next.id)}>{next.data.title} →</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .article {
+    padding-top: 64px;
+    padding-bottom: var(--section-y);
+  }
+
+  .head {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .summary {
+    margin-top: 16px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+
+  .metrics {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin: 32px 0 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .metrics .value {
+    font-family: var(--font-serif);
+    font-size: 24px;
+  }
+
+  .metrics .label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  .content {
+    max-width: 780px;
+    margin: 48px auto 0;
+  }
+
+  .content :global(h2) {
+    margin: 40px 0 16px;
+    font-size: 23px;
+  }
+
+  .content :global(h3) {
+    margin: 28px 0 8px;
+    font-size: 19px;
+  }
+
+  .content :global(p) {
+    margin: 0 0 16px;
+    color: var(--ink-2);
+  }
+
+  .content :global(ul) {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    color: var(--ink-2);
+  }
+
+  .stack {
+    max-width: 780px;
+    margin: 48px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .stack-label {
+    color: var(--ink-2);
+  }
+
+  .pager {
+    max-width: 780px;
+    margin: 64px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .pager a:hover {
+    color: var(--accent);
+  }
+</style>

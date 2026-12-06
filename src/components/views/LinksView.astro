@@ -1,0 +1,36 @@
+---
+import SectionHead from '../SectionHead.astro';
+import LinkRow from '../LinkRow.astro';
+import { getCollection } from 'astro:content';
+import { copy } from '../../data/site';
+import type { Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const links = (await getCollection('links')).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
+---
+<section class="section">
+  <div class="container">
+    <SectionHead
+      as="h1"
+      no="01"
+      title={t.labels.external}
+      note={
+        locale === 'zh'
+          ? '本站只放母版内容；已在其他平台发布的内容在这里做链接聚合，不搬全文。'
+          : 'Only primary content lives here; posts published elsewhere are aggregated as links.'
+      }
+    />
+    {links.map((l) => (
+      <LinkRow
+        platform={l.data.platform}
+        title={locale === 'zh' ? l.data.title : (l.data.titleEn ?? l.data.title)}
+        year={l.data.year}
+        href={l.data.url}
+      />
+    ))}
+  </div>
+</section>

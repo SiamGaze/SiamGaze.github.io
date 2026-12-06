@@ -1,0 +1,85 @@
+---
+import type { WorkRowProps } from '../lib/types';
+
+interface Props extends WorkRowProps {}
+const { index, title, result, tags, href } = Astro.props;
+const no = String(index).padStart(2, '0');
+---
+<a class="work-row" href={href} data-reveal>
+  <span class="no" aria-hidden="true">{no}</span>
+  <span class="body">
+    <span class="title">{title}</span>
+    <span class="result">{result}</span>
+    <span class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</span>
+  </span>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .work-row {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: start;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .work-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .no {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+    padding-top: 4px;
+  }
+
+  .body {
+    display: grid;
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .result {
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .tag {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+  }
+
+  .arrow {
+    color: var(--ink-2);
+    padding-top: 4px;
+    transition: transform 0.2s;
+  }
+
+  .work-row:hover .arrow {
+    transform: translateX(3px);
+    color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .work-row {
+      grid-template-columns: 32px 1fr auto;
+      gap: 12px;
+    }
+  }
+</style>
