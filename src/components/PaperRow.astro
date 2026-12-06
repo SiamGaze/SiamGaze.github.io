@@ -60,12 +60,23 @@ const { year, title, venue, href } = Astro.props;
 
   @media (max-width: 600px) {
     .paper-row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .paper-row.has-year {
       grid-template-columns: 48px 1fr;
+      gap: 16px;
     }
 
     .venue {
-      grid-column: 2;
+      grid-column: 1;
       text-align: left;
+    }
+
+    .paper-row.has-year .title,
+    .paper-row.has-year .venue {
+      grid-column: 2;
     }
   }
 </style>

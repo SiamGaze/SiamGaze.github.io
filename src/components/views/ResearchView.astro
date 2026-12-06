@@ -61,7 +61,7 @@ const years = [...new Set(papers.map((p) => p.data.year))];
       <h2><span class="no">02</span>{t.modelTitle}</h2>
       <p class="body-text">{t.modelIntro}</p>
       <h3 class="sub">{t.autonomyTitle}</h3>
-      <div class="table-wrap">
+      <div class="table-wrap autonomy-table">
         <table>
           <thead><tr><th>{locale === 'zh' ? '级' : 'Level'}</th><th>{locale === 'zh' ? '名称' : 'Name'}</th><th>{locale === 'zh' ? '系统自主决定' : 'System decides'}</th><th>{locale === 'zh' ? '人类角色' : 'Human role'}</th></tr></thead>
           <tbody>
@@ -71,8 +71,17 @@ const years = [...new Set(papers.map((p) => p.data.year))];
           </tbody>
         </table>
       </div>
+      <ul class="m-cards autonomy-m">
+        {t.autonomy.map((a) => (
+          <li>
+            <div class="m-head"><span class="mono">{a.level}</span><strong>{a.name}</strong></div>
+            <p>{locale === 'zh' ? '系统自主决定' : 'System decides'}：{a.decides}</p>
+            <p class="muted">{locale === 'zh' ? '人类角色' : 'Human role'}：{a.human}</p>
+          </li>
+        ))}
+      </ul>
       <h3 class="sub">{t.matrixTitle}</h3>
-      <div class="table-wrap">
+      <div class="table-wrap matrix-table">
         <table class="matrix">
           <thead><tr>{t.matrixHead.map((h) => <th>{h}</th>)}</tr></thead>
           <tbody>
@@ -87,6 +96,18 @@ const years = [...new Set(papers.map((p) => p.data.year))];
       </div>
       <ul class="legend">
         {t.matrixLegend.map((l) => <li>{l}</li>)}
+      </ul>
+      <ul class="m-cards matrix-m">
+        {t.matrix.map((row) => (
+          <li>
+            <strong>{row.capability}</strong>
+            <div class="m-cells">
+              {row.cells.map((c, i) => (
+                <span class="m-cell"><em>A{i + 1}</em><span class:list={['sym', { dot: c === '●' }]}>{c}</span></span>
+              ))}
+            </div>
+          </li>
+        ))}
       </ul>
       <p class="note">{t.matrixNote}</p>
     </section>
@@ -129,7 +150,7 @@ const years = [...new Set(papers.map((p) => p.data.year))];
     <section id="loops" class="sec">
       <h2><span class="no">05</span>{t.loopsTitle}</h2>
       <p class="body-text">{t.loopsIntro}</p>
-      <div class="table-wrap">
+      <div class="table-wrap loops-table">
         <table>
           <thead><tr><th>{locale === 'zh' ? '环' : 'Loop'}</th><th>{locale === 'zh' ? '尺度' : 'Scale'}</th><th>{locale === 'zh' ? '职责' : 'Role'}</th><th>{locale === 'zh' ? '失败代价' : 'Failure cost'}</th><th>{locale === 'zh' ? '指标' : 'Metric'}</th></tr></thead>
           <tbody>
@@ -137,6 +158,16 @@ const years = [...new Set(papers.map((p) => p.data.year))];
           </tbody>
         </table>
       </div>
+      <ul class="m-cards loops-m">
+        {t.loops.map((l) => (
+          <li>
+            <div class="m-head"><strong>{l.loop}</strong><span class="mono">{l.scale}</span></div>
+            <p>{l.role}</p>
+            <p class="muted">{locale === 'zh' ? '失败代价' : 'Failure cost'}：{l.failure}</p>
+            <p class="muted">{locale === 'zh' ? '指标' : 'Metric'}：{l.metric}</p>
+          </li>
+        ))}
+      </ul>
       <div class="budget">
         {t.budget.map((b) => (
           <div class="budget-item"><span>{b.label}</span><strong>{b.value}</strong></div>
@@ -199,8 +230,37 @@ const years = [...new Set(papers.map((p) => p.data.year))];
           </div>
         ))}
       </div>
+      <h3 class="sub">{t.systemsTitle}</h3>
+      <p class="body-text">{t.systemsIntro}</p>
+      <div class="systems">
+        {t.systems.map((sys) => (
+          <article class="system">
+            <div class="sys-head">
+              <h3>{sys.name}</h3>
+              {sys.href ? (
+                <a class="sys-id" href={sys.href} target="_blank" rel="noopener noreferrer">{sys.id}</a>
+              ) : (
+                <span class="sys-id">{sys.id}</span>
+              )}
+            </div>
+            <span class="sys-layer">{sys.layer}</span>
+            <p class="sys-role">{sys.role}</p>
+            <dl>
+              <dt>{locale === 'zh' ? '关键方法' : 'Method'}</dt><dd>{sys.method}</dd>
+              <dt>{locale === 'zh' ? '主要局限' : 'Limit'}</dt><dd>{sys.limit}</dd>
+              <dt>{locale === 'zh' ? '本计划取用' : 'In this plan'}</dt><dd class="sys-use">{sys.use}</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <h3 class="sub">{t.alsoTitle}</h3>
+      <ul class="also">
+        {t.also.map((a) => (
+          <li><span class="also-name">{a.name}</span><span>{a.note}</span></li>
+        ))}
+      </ul>
       <h3 class="sub">{t.ladderTitle}</h3>
-      <div class="table-wrap">
+      <div class="table-wrap ladder-table">
         <table>
           <thead><tr>{t.ladderHead.map((h) => <th>{h}</th>)}</tr></thead>
           <tbody>
@@ -208,6 +268,16 @@ const years = [...new Set(papers.map((p) => p.data.year))];
           </tbody>
         </table>
       </div>
+      <ul class="m-cards ladder-m">
+        {t.ladder.map((r) => (
+          <li>
+            <strong>{r.level}</strong>
+            <p>{locale === 'zh' ? '判定标准' : 'Criterion'}：{r.criterion}</p>
+            <p class="muted">{locale === 'zh' ? '代表工作' : 'Examples'}：{r.example}</p>
+            <p>{r.verdict}</p>
+          </li>
+        ))}
+      </ul>
       <blockquote class="verdict">{t.litVerdict}</blockquote>
     </section>
 
@@ -439,6 +509,20 @@ const years = [...new Set(papers.map((p) => p.data.year))];
   .cell { font-size: 15px; color: var(--ink-3); }
   .cell.dot { color: var(--ink); }
   .cell.half { color: var(--ink-2); }
+  .m-cards { display: none; list-style: none; margin: 0; padding: 0; }
+  .m-cards li { border-top: 1px solid var(--line); padding: 14px 0; display: grid; gap: 5px; }
+  .m-cards li:first-child { border-top: 0; padding-top: 0; }
+  .m-cards li > strong { font-size: 14px; color: var(--ink); }
+  .m-cards p { font-size: 13px; color: var(--ink-2); line-height: 1.75; margin: 0; }
+  .m-cards .muted { color: var(--ink-3); font-size: 12.5px; }
+  .m-head { display: flex; align-items: baseline; gap: 10px; }
+  .m-cards .mono { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+  .m-cells { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 2px; }
+  .m-cell { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; color: var(--ink-3); }
+  .m-cell em { font-family: var(--font-mono); font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .m-cell .sym { font-size: 14px; color: var(--ink-3); }
+  .m-cell .sym.dot { color: var(--ink); }
+
   .legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .legend li { font-size: 12px; color: var(--ink-3); }
 
@@ -528,6 +612,21 @@ const years = [...new Set(papers.map((p) => p.data.year))];
   .controls { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
   .controls li { font-size: 13px; color: var(--ink-2); line-height: 1.75; }
 
+  .systems { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .system { background: var(--paper); padding: 20px; }
+  .sys-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .sys-head h3 { font-size: 17px; }
+  .sys-id { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); transition: color 0.2s; }
+  a.sys-id:hover { color: var(--accent); }
+  .sys-layer { display: inline-block; margin: 6px 0 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--ink-3); }
+  .sys-role { font-size: 13px; color: var(--ink); line-height: 1.7; margin-bottom: 10px; }
+  .system dl { display: grid; gap: 2px; }
+  .system dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ink-3); margin-top: 8px; }
+  .system dd { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+  .sys-use { color: var(--ink) !important; border-left: 1px solid var(--line); padding-left: 10px; }
+  .also { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .also li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+  .also-name { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink); padding-top: 2px; }
   .clusters { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .cluster { border: 1px solid var(--line); padding: 20px; }
   .cluster-id { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--ink-3); }
@@ -594,14 +693,19 @@ const years = [...new Set(papers.map((p) => p.data.year))];
     .toc { position: static; margin-bottom: 40px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
     .toc nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .clusters { grid-template-columns: 1fr; }
+    .systems { grid-template-columns: 1fr; }
     .levels { grid-template-columns: 1fr; }
     .hero { padding: 64px 0 40px; }
     .meta { grid-template-columns: 1fr 1fr; }
+    .autonomy-table, .matrix-table, .loops-table, .ladder-table { display: none; }
+    .autonomy-m, .matrix-m, .loops-m, .ladder-m { display: grid; }
+    .matrix-m li:first-child, .legend { margin-top: 0; }
   }
   @media (max-width: 600px) {
     .phase { grid-template-columns: 1fr; gap: 8px; }
     .phase-foot { grid-column: 1; }
     .meta { grid-template-columns: 1fr; }
+    .also li { grid-template-columns: 1fr; gap: 2px; }
     .stack-row, .pillar { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
   }
 </style>

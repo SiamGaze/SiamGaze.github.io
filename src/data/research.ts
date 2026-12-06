@@ -48,6 +48,11 @@ export interface ResearchPlanCopy {
   ladderHead: string[];
   ladder: { level: string; criterion: string; example: string; verdict: string }[];
   litVerdict: string;
+  systemsTitle: string;
+  systemsIntro: string;
+  systems: { name: string; id: string; href?: string; layer: string; role: string; method: string; limit: string; use: string }[];
+  alsoTitle: string;
+  also: { name: string; note: string }[];
   entryTitle: string;
   entryIntro: string;
   entryParagraphs: string[];
@@ -232,10 +237,77 @@ const en: ResearchPlanCopy = {
     { level: 'Recursive gain (RSI)', criterion: 'meta-productivity rises across generations + independent evaluation + cross-domain', example: 'none', verdict: 'Open' },
   ],
   litVerdict: 'The field has pushed “what gets improved” up to the research-mechanism level, but the proof of recursion is still missing — because the infrastructure to judge it is missing. Hence the near-term goal is not a stronger self-improving system, but a ruler that can judge self-improvement.',
+  systemsTitle: 'Systems this plan builds on — and what it adds',
+  systemsIntro: 'Eight systems define the 2026 state of the art for embodied self-improvement and synthetic experience. For each: what it does, its stated limit, and the specific piece this plan takes or must go beyond.',
+  systems: [
+    {
+      name: 'EmbodiedSWE', id: 'arXiv:2609.27308', href: 'https://arxiv.org/abs/2609.27308', layer: 'C1–C2 · A1',
+      role: 'Coding agents solve long-horizon dexterous manipulation and turn solutions into scalable supervision.',
+      method: 'EmbodiedSWE-Bench (contact-rich, deformable, long-horizon) + GEN trajectory expansion + VLA fine-tuning + real-robot validation.',
+      limit: 'Iteration-heavy; solutions specialise to one task instance; the learning mechanism itself is never changed.',
+      use: 'First half of my C2 engine: program synthesis and trajectory expansion. My plan adds verifier fidelity, data-value gates and provenance so each expanded trajectory is auditable.',
+    },
+    {
+      name: 'DemoFoundry', id: 'arXiv:2611.34671', href: 'https://arxiv.org/abs/2611.34671', layer: 'C2 · A1',
+      role: 'Coding agents plus generative rendering synthesise photo-real, action-aligned demonstrations.',
+      method: 'Real–proxy video pairs train a renderer; programmatic interaction produces proxy videos; execution checks select successful trajectories.',
+      limit: 'Multi-view consistency and autoregressive drift; the causal contribution to policy generalisation is not verified.',
+      use: 'Second half of my C2 engine: demonstration rendering (E4). I wrap it with state–action alignment checks and an explicit data-value model so rendering quality is measured, not assumed.',
+    },
+    {
+      name: 'EmbodiedSmith', id: 'arXiv:2610.07969', href: 'https://arxiv.org/abs/2610.07969', layer: 'C2 · A1–A2',
+      role: 'A simulation-side “recursive self-improvement flywheel” that scales embodied data.',
+      method: 'Joint scene-generation and task-generation refinement; physical probes and motion-feasibility gates; supports deformable, fluid and humanoid scenes.',
+      limit: 'Partial deformable recovery is a known limitation; physical realism remains limited.',
+      use: 'E1 task/scene minting: I take its feasibility gates as generation preconditions, then require the data-value rank correlation gate (G2) before anything enters training.',
+    },
+    {
+      name: 'Cléo', id: 'non-arXiv · 2026', layer: 'C1–C2 · A2–A3',
+      role: 'A robot-development agent that acts as a full-stack robotics engineer: sees an image, builds a simulation, generates demonstrations, trains a lightweight policy, diagnoses and improves.',
+      method: 'Coding agent loop with six automatic improvement rounds; real-robot control at 45 ms per step.',
+      limit: 'Fails to transfer to deformable objects (rope, paper); complex tasks still need reference videos or human guidance.',
+      use: 'End-to-end reference for the closed loop. My plan freezes its steps into typed artifacts (TaskSpec → Program → Episode → Demonstration → Dataset → Model → EvalResult) so the loop becomes replayable and auditable.',
+    },
+    {
+      name: 'ENPIRE', id: 'arXiv:2606.19980', href: 'https://arxiv.org/abs/2606.19980', layer: 'C2/C4/C5 · A1–A2',
+      role: 'An agentic policy self-improvement harness on real robots.',
+      method: 'EN (automatic reset/verify) + PI (policy improvement) + R (parallel rollouts) + E (agent analyses logs, literature and edits infrastructure).',
+      limit: 'Low robot and compute utilisation; token cost superlinear in fleet size; no meta-level evidence.',
+      use: 'Closest real-robot auto-research loop. My C5 borrows the evidence-pack idea but adds human gates, budget leases and independent evaluation instead of unfettered agent edits.',
+    },
+    {
+      name: 'ASPIRE', id: 'arXiv:2607.00272', href: 'https://arxiv.org/abs/2607.00272', layer: 'C3 · A2',
+      role: 'Agentic skill discovery and continual accumulation.',
+      method: 'Fine-grained multimodal execution traces + failure diagnosis and repair + skill-library distillation + evolutionary search.',
+      limit: 'Real robots still need manual reset and bootstrap; depends on frozen LLM capability.',
+      use: 'C3 skill library: I keep its distillation and search, then add compositional zero-shot, reuse advantage, forgetting matrices and library-hygiene gates (G3).',
+    },
+    {
+      name: 'RPG', id: 'arXiv:2610.02204', href: 'https://arxiv.org/abs/2610.02204', layer: 'C3 · A2',
+      role: 'A robot execution system that improves itself without updating weights.',
+      method: 'Rebuild → practice → back-to-real; privileged simulation state for diagnosis; cross-task validation of candidate changes.',
+      limit: 'API rate limits constrain parallelism; overlapping edits to shared skills are hard to integrate; no weight learning.',
+      use: 'C3 no-weight-update improvement. My plan generalises it to mechanism-level changes (C4) and requires same-budget controls before a change is accepted.',
+    },
+    {
+      name: 'RISE', id: 'arXiv:2602.11075', href: 'https://arxiv.org/abs/2602.11075', layer: 'C1/C4 · A1',
+      role: 'Self-improvement in imagination with compositional world models.',
+      method: 'Multi-view controllable dynamics model + progress value model + imagination rollout closed loop; validated on three real-robot tasks.',
+      limit: 'World-model bias can be exploited by the policy; only three tasks verified.',
+      use: 'C1/C4 imagination loop. My plan treats verifier fidelity as the bottleneck precisely because an imagined improvement can self-certify.',
+    },
+  ],
+  alsoTitle: 'Also in the literature matrix',
+  also: [
+    { name: 'SEAR', note: 'Self-evolving agentic robotics with a control-conditioned benchmark; its sealed judge and distance controls inform my R1–R4 protocol.' },
+    { name: 'EmbodiRSI', note: 'Real-to-sim-to-real data-efficient adaptation; my plan keeps its real-to-sim loop but adds component attribution.' },
+    { name: 'Grounded RSI', note: 'Closest to a meta-level change (harness-only edits) — single-generation, simulation-only; the multi-generation slope is exactly what my plan targets.' },
+    { name: 'COAP / Embodied Turing Machines', note: 'Code-only-as-policy as the RSI medium; simulation-only, offline loop — my plan keeps code-as-policy but adds real-robot anchoring.' },
+  ],
   entryTitle: 'Where I start: C2 as the engine',
   entryIntro: 'The entry point is deliberately modest: turn the embodied program-synthesis and demonstration-generation work into an unattended experience loop, while C0/C1 are built in parallel. This is the C2 engine, not an RSI system.',
   entryParagraphs: [
-    'Fusion pipeline: task specification → program synthesis and repair → simulation rollout → verification (V1–V3) → trajectory expansion → photo-real demonstration rendering → data value gate → VLA training → capability evaluation → failure library → next data request.',
+    'Fusion pipeline: task specification → program synthesis and repair (EmbodiedSWE-style) → simulation rollout → verification (V1–V3) → trajectory expansion → photo-real demonstration rendering (DemoFoundry-style) → data value gate → VLA training → capability evaluation → failure library → next data request.',
     'The single source of truth is an artifact graph: every task, scene, program, episode, demonstration, dataset, model and evaluation result is a versioned artifact with a content hash and parent links. Any training sample can be traced back to the program, trajectory and verdict that produced it.',
     'Contracts are fixed before mechanisms: typed artifacts and versioned interfaces between loops, so C4–C6 can later change learning and research mechanisms by editing declarative pipelines rather than rewriting the stack.',
   ],
@@ -439,10 +511,77 @@ const zh: ResearchPlanCopy = {
     { level: '递归增益（RSI）', criterion: '元生产率跨代上升 + 独立评测 + 跨域', example: '无', verdict: '空白' },
   ],
   litVerdict: '“被改进的对象”已经被推到研究机制这一层，但“递归的证明”仍然空白——因为判定它所需的基础设施还不存在。所以近期重点不是造更强的自我改进系统，而是造能判定自我改进的尺子。',
+  systemsTitle: '本计划建立在这些系统之上——以及要补的那一块',
+  systemsIntro: '这 8 个系统代表了 2026 年具身自我改进与合成经验的最前沿。下面逐项说明：它做了什么、原文自述的局限是什么、本计划具体取用哪一块、又必须越过哪一步。',
+  systems: [
+    {
+      name: 'EmbodiedSWE', id: 'arXiv:2609.27308', href: 'https://arxiv.org/abs/2609.27308', layer: 'C1–C2 · A1',
+      role: '编码智能体求解长程灵巧操作，并把解转成可扩展的监督数据。',
+      method: 'EmbodiedSWE-Bench（接触丰富/可变形/长程）+ GEN 轨迹扩展 + VLA 微调 + 真机验证。',
+      limit: '依赖大量迭代交互；解通常针对单任务实例特化；学习机制本身没有改变。',
+      use: '本计划 C2 引擎的前半段：程序合成与轨迹扩展。我的补充是验证器保真度、数据价值闸门与溯源，让每条扩展轨迹可审计。',
+    },
+    {
+      name: 'DemoFoundry', id: 'arXiv:2611.34671', href: 'https://arxiv.org/abs/2611.34671', layer: 'C2 · A1',
+      role: '编码智能体 + 生成式渲染，合成照片级、动作对齐的示范。',
+      method: '真实–代理视频对训练渲染器；程序化交互生成代理视频；执行检查筛选成功轨迹。',
+      limit: '多视角一致性与自回归漂移；对策略泛化的因果贡献未被验证。',
+      use: '本计划 C2 引擎的后半段：示范渲染（E4）。我在外面加状态–动作对齐检查和显式数据价值模型，让渲染质量被测量而不是被假设。',
+    },
+    {
+      name: 'EmbodiedSmith', id: 'arXiv:2610.07969', href: 'https://arxiv.org/abs/2610.07969', layer: 'C2 · A1–A2',
+      role: '用仿真侧的“递归自我改进飞轮”扩展具身数据。',
+      method: '场景生成与任务生成联合精化；物理探针与运动可行性闸门；支持可变形、流体与人形场景。',
+      limit: '部分可变形恢复仍是已知局限；物理真实感有限。',
+      use: 'E1 任务/场景铸造：把它的可行性闸门作为生成前置条件，并要求数据价值秩相关闸门（G2）通过后才能进训练。',
+    },
+    {
+      name: 'Cléo', id: '非 arXiv · 2026', layer: 'C1–C2 · A2–A3',
+      role: '机器人开发智能体，扮演“全栈机器人工程师”：看图建仿真、自生成示范、训练轻量策略、诊断并改进。',
+      method: '编码智能体闭环，6 轮自动改进；真机控制 45 ms/步。',
+      limit: '可变形物体（绳、纸）迁移失败；复杂任务仍需参考视频或人工引导。',
+      use: '端到端闭环的参照。本计划把它的步骤固化成类型化制品（TaskSpec → Program → Episode → Demonstration → Dataset → Model → EvalResult），让闭环可重放、可审计。',
+    },
+    {
+      name: 'ENPIRE', id: 'arXiv:2606.19980', href: 'https://arxiv.org/abs/2606.19980', layer: 'C2/C4/C5 · A1–A2',
+      role: '真机上的智能体化策略自我改进 harness。',
+      method: 'EN 自动重置/验证 + PI 策略改进 + R 并行 rollout + E 智能体分析日志、查文献、改基础设施。',
+      limit: '机器人与算力利用率低；Token 成本随舰队规模超线性；没有元层证据。',
+      use: '最接近真机自动研究闭环的工作。我的 C5 取它的“证据包”思路，但加人类闸门、预算租约与独立评测，而不是让智能体无约束改代码。',
+    },
+    {
+      name: 'ASPIRE', id: 'arXiv:2607.00272', href: 'https://arxiv.org/abs/2607.00272', layer: 'C3 · A2',
+      role: '智能体化技能发现与持续积累。',
+      method: '细粒度多模态执行轨迹 + 失败诊断修复 + 技能库蒸馏 + 进化搜索。',
+      limit: '真机仍需人工重置与初始引导；依赖冻结的 LLM 能力。',
+      use: 'C3 技能库：保留它的蒸馏与搜索，并补上组合零样本、复用优势、遗忘矩阵与库卫生闸门（G3）。',
+    },
+    {
+      name: 'RPG', id: 'arXiv:2610.02204', href: 'https://arxiv.org/abs/2610.02204', layer: 'C3 · A2',
+      role: '不更新权重、通过重建与练习让机器人执行系统自我改进。',
+      method: '重建 → 练习 → 回真机；利用特权仿真状态做诊断；跨任务验证候选改动。',
+      limit: 'API 限流限制并行；共享技能的重叠修改难以整合；没有权重学习。',
+      use: 'C3 的无权重改进。本计划把它推广到机制层（C4），并要求同预算对照后才能接受改动。',
+    },
+    {
+      name: 'RISE', id: 'arXiv:2602.11075', href: 'https://arxiv.org/abs/2602.11075', layer: 'C1/C4 · A1',
+      role: '用组合世界模型在“想象”中自我改进策略。',
+      method: '多视角可控动力学模型 + 进度价值模型 + 想象 rollout 闭环；三个真机任务验证。',
+      limit: '世界模型偏差可能被策略利用；只验证了三个任务。',
+      use: 'C1/C4 的想象闭环。本计划把验证器保真度当作瓶颈，正是因为“想象出来的改进”可以自我认证。',
+    },
+  ],
+  alsoTitle: '文献矩阵中的其他工作',
+  also: [
+    { name: 'SEAR', note: '自演化具身智能体 + 带对照的基准；它的密封判官与距离控制影响了本计划的 R1–R4 协议。' },
+    { name: 'EmbodiRSI', note: 'real-to-sim-to-real 的数据高效适应；本计划保留其真机回环，但补上组件归因。' },
+    { name: 'Grounded RSI', note: '最接近元层改动（只改 harness 文本）的工作——单代、仅仿真；多代斜率正是本计划要攻的空白。' },
+    { name: 'COAP / Embodied Turing Machines', note: '把策略完全写成有状态代码，作为 RSI 媒介；仅仿真、离线闭环——本计划保留 code-as-policy，但补真机锚。' },
+  ],
   entryTitle: '我的切入点：C2 作为引擎',
   entryIntro: '切入点刻意保守：把具身程序合成与示范生成这两块工作融合成无人值守的经验闭环，同时并行建设 C0/C1。这是 C2 的引擎，不是 RSI 系统。',
   entryParagraphs: [
-    '融合流水线：任务规格 → 程序合成与修复 → 仿真 rollout → 验证（V1–V3）→ 轨迹扩展 → 照片级示范渲染 → 数据价值闸门 → VLA 训练 → 能力评估 → 失败库 → 下一轮数据需求。',
+    '融合流水线：任务规格 → 程序合成与修复（EmbodiedSWE 式）→ 仿真 rollout → 验证（V1–V3）→ 轨迹扩展 → 照片级示范渲染（DemoFoundry 式）→ 数据价值闸门 → VLA 训练 → 能力评估 → 失败库 → 下一轮数据需求；任务/场景铸造参考 EmbodiedSmith，端到端闭环参照 Cléo。',
     '单一事实来源是制品图：任务、场景、程序、Episode、示范、数据集、模型、评测结果都是带内容哈希与父子关系的版本化制品。任何一条训练数据都能追溯到产生它的程序、轨迹与判定。',
     '接口先于机制：环与环之间用类型化制品与版本化接口通信，使 C4–C6 以后可以通过改声明式流水线来改学习机制与研究机制，而不必推翻整个栈。',
   ],
