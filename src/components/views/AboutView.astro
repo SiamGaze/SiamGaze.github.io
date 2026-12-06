@@ -40,7 +40,93 @@ const hasCv = existsSync('public/cv.pdf');
   </div>
 </section>
 
+<section class="section">
+  <div class="container narrow">
+    <SectionHead no="03" title={t.about.workStyle.title} />
+    <div class="workstyle">
+      {t.about.workStyle.items.map((item) => (
+        <div class="workstyle-item">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <SectionHead no="04" title={t.about.capabilities.title} />
+    <div class="capabilities">
+      {t.about.capabilities.groups.map((group) => (
+        <div class="cap-group">
+          <span class="cap-label">{group.label}</span>
+          <ul>
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
 <style>
+  .workstyle {
+    display: grid;
+    gap: 18px;
+  }
+
+  .workstyle-item {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  .workstyle-item h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .workstyle-item p {
+    color: var(--ink-2);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .capabilities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .cap-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+  }
+
+  .cap-group ul {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .cap-group li {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .capabilities {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
   .narrow {
     max-width: 780px;
   }

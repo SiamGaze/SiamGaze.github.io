@@ -46,5 +46,29 @@
     "venueEn": "Evaluation framework",
     "year": 2026,
     "featured": true
+  },
+  {
+    "id": "robot-sim-value-chain",
+    "title": "机器人仿真上下游全景调研：7 层价值链 / 13 章",
+    "titleEn": "Robot-simulation value chain: 7 layers, 13 chapters",
+    "authors": [
+      "wgh"
+    ],
+    "venue": "调研报告",
+    "venueEn": "Survey report",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "external-eval-alignment",
+    "title": "外部评测对齐：WorldArena / PhyGround",
+    "titleEn": "External evaluation alignment: WorldArena / PhyGround",
+    "authors": [
+      "wgh"
+    ],
+    "venue": "评测体系",
+    "venueEn": "Evaluation",
+    "year": 2026,
+    "featured": true
   }
 ]

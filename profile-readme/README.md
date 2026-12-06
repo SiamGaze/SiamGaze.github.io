@@ -7,8 +7,9 @@
 用世界模型和仿真给具身智能造数据。从世界基座模型的数据系统起步，把世界模型项目从研究推到工程化，现在负责具身仿真数据产线。
 
 - 现在：[世界模型项目工程化](https://siamgaze.github.io/work/world-model-engineering/)（评测体系 + 40/30/30 打分制）
-- 项目：[仿真平台与数据产线 0→1](https://siamgaze.github.io/work/simulation-data-pipeline/) · [动作条件世界模型](https://siamgaze.github.io/work/acwm-industrial/)
-- 研究：[研究与知识库](https://siamgaze.github.io/papers/)（121 篇论文库 / 267 项调研）
+- 项目：[仿真平台与数据产线 0→1](https://siamgaze.github.io/work/simulation-data-pipeline/) · [动作条件世界模型](https://siamgaze.github.io/work/acwm-industrial/) · [世界基座模型的数据系统](https://siamgaze.github.io/work/data-systems-foundation/)
+- 研究：[研究与知识库](https://siamgaze.github.io/papers/)（121 篇论文库 / 267 项调研 / 6 项知识资产）
+- 工作方式：连续两届技术面试 20+ 场 · 任务管理表 + 周报 + 打分制 · 15 期 AI 提效分享
 - 笔记：[本站笔记](https://siamgaze.github.io/notes/)
 - 联系：ghwuatxh@gmail.com
 
@@ -20,8 +21,9 @@
 Building data for embodied AI with world models and simulation. From data systems for foundation models, through making a world-model project shippable, to a simulation data pipeline for embodied AI.
 
 - Now: [Making a world-model project shippable](https://siamgaze.github.io/en/work/world-model-engineering/) (evaluation + 40/30/30 scoring)
-- Work: [Simulation platform & data pipeline 0→1](https://siamgaze.github.io/en/work/simulation-data-pipeline/) · [Action-conditioned world models](https://siamgaze.github.io/en/work/acwm-industrial/)
-- Research: [Research & knowledge](https://siamgaze.github.io/en/papers/)
+- Work: [Simulation platform & data pipeline 0→1](https://siamgaze.github.io/en/work/simulation-data-pipeline/) · [Action-conditioned world models](https://siamgaze.github.io/en/work/acwm-industrial/) · [Data systems for a foundation model](https://siamgaze.github.io/en/work/data-systems-foundation/)
+- Research: [Research & knowledge](https://siamgaze.github.io/en/papers/) (6 items)
+- How I work: 20+ technical interviews · task board + weekly reports + scoring · 15 AI-productivity sessions
 - Notes: [Notes](https://siamgaze.github.io/en/notes/)
 - Contact: ghwuatxh@gmail.com
 

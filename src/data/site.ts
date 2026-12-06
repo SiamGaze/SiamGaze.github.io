@@ -36,6 +36,8 @@ export interface SiteCopy {
   about: {
     paragraphs: string[];
     timeline: { year: string; text: string }[];
+    workStyle: { title: string; items: { title: string; text: string }[] };
+    capabilities: { title: string; groups: { label: string; items: string[] }[] };
   };
   contact: { cta: string };
   labels: {
@@ -106,6 +108,36 @@ const zh: SiteCopy = {
       { year: '2026 Q3', text: '具身智能：仿真平台与数据产线 0→1' },
       { year: '2026 Q4', text: '动作条件世界模型 + 工业场景落地' },
     ],
+    workStyle: {
+      title: '工作方式',
+      items: [
+        { title: '招人与判断', text: '连续两届技术面试 20+ 场，含社招与转正答辩。' },
+        { title: '机制', text: '任务管理表 + 周报 + 打分制，从一个项目迁移到新的业务线。' },
+        { title: '提效', text: '15 期 AI 提效分享，跑通模型网关与 AI coding 工具链。' },
+      ],
+    },
+    capabilities: {
+      title: '能力版图',
+      groups: [
+        {
+          label: '主线',
+          items: [
+            '仿真平台与引擎（Isaac Sim / RoboTwin）',
+            '世界模型（动作条件世界模型 / 后训练）',
+            '数据管线与合成（数据金字塔 / 数据生成引擎）',
+            '数据产线交付（立项 / 需求 / 数据湖）',
+          ],
+        },
+        {
+          label: '支撑',
+          items: [
+            '研究调研与评测（论文库 / 外部评测对齐）',
+            '团队与项目治理（任务拆分 / 打分制）',
+            'AI 工具链与提效（模型网关 / Agent 工作流）',
+          ],
+        },
+      ],
+    },
   },
   contact: { cta: '数据闭环、仿真平台或世界模型的问题，直接发邮件。' },
   labels: {
@@ -184,6 +216,36 @@ const en: SiteCopy = {
       { year: '2026 Q3', text: 'Embodied AI: sim platform & data pipeline 0→1' },
       { year: '2026 Q4', text: 'Action-conditioned world model + industrial rollout' },
     ],
+    workStyle: {
+      title: 'How I work',
+      items: [
+        { title: 'Hiring & judgement', text: '20+ technical interviews across two graduate cohorts, plus social hires and probation reviews.' },
+        { title: 'Mechanisms', text: 'Task board + weekly reports + scoring, migrated from one project to a new business line.' },
+        { title: 'Productivity', text: '15 AI-productivity sessions; rolled out a model gateway and an AI coding toolchain.' },
+      ],
+    },
+    capabilities: {
+      title: 'Capability map',
+      groups: [
+        {
+          label: 'Main line',
+          items: [
+            'Simulation platforms & engines (Isaac Sim / RoboTwin)',
+            'World models (action-conditioned / post-training)',
+            'Data pipelines & synthesis (data pyramid / generation engine)',
+            'Pipeline delivery (kickoff / requirements / data lake)',
+          ],
+        },
+        {
+          label: 'Support',
+          items: [
+            'Research & evaluation (reading library / external benchmarks)',
+            'Team & project governance (task breakdown / scoring)',
+            'AI toolchain & productivity (model gateway / agent workflows)',
+          ],
+        },
+      ],
+    },
   },
   contact: { cta: 'Questions on data loops, simulation platforms or world models? Email me.' },
   labels: {

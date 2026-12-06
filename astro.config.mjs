@@ -70,6 +70,22 @@ export default defineConfig({
           ],
         },
         {
+          label: '评测与工具',
+          translations: { en: 'Evaluation & tooling' },
+          items: [
+            {
+              label: '评测口径要先于模型创新',
+              translations: { en: 'Evaluation before model gains' },
+              slug: 'notes/eval-before-model',
+            },
+            {
+              label: 'AI 提效工具怎么推',
+              translations: { en: 'Rolling out AI tooling' },
+              slug: 'notes/ai-tooling-rollout',
+            },
+          ],
+        },
+        {
           label: '返回主站',
           translations: { en: 'Back to main site' },
           link: '/',
