@@ -181,3 +181,55 @@ const zh: ResearchPlanCopy = {
 };
 
 export const researchPlan: Record<Locale, ResearchPlanCopy> = { en, zh };
+
+export interface ResearchHubCopy {
+  kicker: string;
+  title: string;
+  lede: string;
+  cards: { key: 'plan' | 'knowledge'; label: string; title: string; text: string; cta: string }[];
+}
+
+export const researchHub: Record<Locale, ResearchHubCopy> = {
+  en: {
+    kicker: 'Research',
+    title: 'Research',
+    lede: 'Two threads: a research plan for hierarchical embodied RSI, and the surveys, evaluation frameworks and engineering docs behind it.',
+    cards: [
+      {
+        key: 'plan',
+        label: 'Research plan',
+        title: 'Hierarchical Embodied RSI',
+        text: 'A capability-by-capability route to recursive self-improvement, judged by an independent evaluator rather than self-reported.',
+        cta: 'Read the plan',
+      },
+      {
+        key: 'knowledge',
+        label: 'Research & knowledge',
+        title: 'Six knowledge assets',
+        text: 'Reading library, Real-to-Sim survey, value-chain map, evaluation framework, external benchmark alignment, simulation docs.',
+        cta: 'Browse knowledge',
+      },
+    ],
+  },
+  zh: {
+    kicker: '研究',
+    title: '研究',
+    lede: '两条线：一条是层次化具身 RSI 的研究计划，另一条是支撑它的调研、评测与工程文档。',
+    cards: [
+      {
+        key: 'plan',
+        label: '研究计划',
+        title: '层次化具身 RSI',
+        text: '一条逐能力解锁的路径：递归自我改进由独立评测判定，而不是系统自证。',
+        cta: '阅读计划',
+      },
+      {
+        key: 'knowledge',
+        label: '研究与知识库',
+        title: '六项知识资产',
+        text: '论文库、Real-to-Sim 调研、价值链地图、评测框架、外部评测对齐、仿真文档体系。',
+        cta: '浏览知识库',
+      },
+    ],
+  },
+};

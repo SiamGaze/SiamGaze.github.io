@@ -1,0 +1,65 @@
+---
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  active?: 'plan' | 'knowledge';
+}
+const { locale, active } = Astro.props;
+const base = locale === 'zh' ? '/zh/research' : '/research';
+const items =
+  locale === 'zh'
+    ? [
+        { key: 'plan', label: '研究计划', href: `${base}/plan/` },
+        { key: 'knowledge', label: '研究与知识库', href: `${base}/knowledge/` },
+      ]
+    : [
+        { key: 'plan', label: 'Research plan', href: `${base}/plan/` },
+        { key: 'knowledge', label: 'Research & knowledge', href: `${base}/knowledge/` },
+      ];
+---
+<nav class="research-tabs" aria-label={locale === 'zh' ? '研究导航' : 'Research navigation'}>
+  {items.map((item) => (
+    <a
+      class:list={['tab', { active: active === item.key }]}
+      href={item.href}
+      aria-current={active === item.key ? 'page' : undefined}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .research-tabs {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 13px;
+    color: var(--ink-2);
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+
+  .tab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+</style>

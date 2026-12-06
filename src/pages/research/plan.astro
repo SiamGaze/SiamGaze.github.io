@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchTabs from '../../components/ResearchTabs.astro';
+import ResearchPlanView from '../../components/views/ResearchPlanView.astro';
+---
+<Base locale="en" title="Research plan" description="Hierarchical Embodied RSI: a research plan for judging recursive self-improvement in embodied systems.">
+  <div class="tabs-wrap"><ResearchTabs locale="en" active="plan" /></div>
+  <ResearchPlanView locale="en" />
+</Base>
+
+<style>
+  .tabs-wrap { padding-top: 40px; }
+</style>

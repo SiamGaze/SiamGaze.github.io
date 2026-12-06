@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ResearchTabs from '../../../components/ResearchTabs.astro';
+import PapersView from '../../../components/views/PapersView.astro';
+---
+<Base locale="zh" title="研究与知识库" description="机器人系统、世界模型与仿真方向的调研、评测与工程文档。">
+  <div class="tabs-wrap"><ResearchTabs locale="zh" active="knowledge" /></div>
+  <PapersView locale="zh" />
+</Base>
+
+<style>
+  .tabs-wrap { padding-top: 40px; }
+</style>
