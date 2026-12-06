@@ -19,6 +19,7 @@ export interface SiteCopy {
   nav: { label: string; href: string }[];
   switchLabel: string;
   social: { label: string; href: string }[];
+  plan: { label: string; title: string; lead: string; cta: string };
   hero: {
     kicker: string;
     title: string;
@@ -68,6 +69,7 @@ const zh: SiteCopy = {
   nav: [
     { label: '项目', href: '/zh/#work' },
     { label: '研究', href: '/zh/#papers' },
+    { label: '研究计划', href: '/zh/research' },
     { label: '笔记', href: '/zh/#notes' },
     { label: '关于', href: '/zh/#about' },
     { label: '联系', href: '/zh/#contact' },
@@ -77,6 +79,12 @@ const zh: SiteCopy = {
     { label: 'GitHub', href: 'https://github.com/SiamGaze' },
     { label: '邮箱', href: 'mailto:ghwuatxh@gmail.com' },
   ],
+  plan: {
+    label: '研究计划',
+    title: '层次化具身 RSI',
+    lead: '正在推进的研究计划：分层解锁具身系统的自我改进，并由独立评测判定，而不是系统自证。',
+    cta: '阅读完整研究计划',
+  },
   hero: {
     kicker: '具身智能 · 世界模型 · 仿真数据',
     title: '用世界模型和<em>仿真</em><br>给具身智能造数据',
@@ -168,6 +176,7 @@ const en: SiteCopy = {
   nav: [
     { label: 'Work', href: '/#work' },
     { label: 'Research', href: '/#papers' },
+    { label: 'Research Plan', href: '/research' },
     { label: 'Notes', href: '/#notes' },
     { label: 'About', href: '/#about' },
     { label: 'Contact', href: '/#contact' },
@@ -177,6 +186,12 @@ const en: SiteCopy = {
     { label: 'GitHub', href: 'https://github.com/SiamGaze' },
     { label: 'Email', href: 'mailto:ghwuatxh@gmail.com' },
   ],
+  plan: {
+    label: 'Research plan',
+    title: 'Hierarchical Embodied RSI',
+    lead: 'A working research plan: unlock embodied self-improvement capability by capability, judged by an independent evaluator rather than self-reported.',
+    cta: 'Read the full research plan',
+  },
   hero: {
     kicker: 'Embodied AI · World Models · Simulation Data',
     title: 'Building data for embodied AI<br>with world models and <em>simulation</em>',
