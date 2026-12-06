@@ -1,0 +1,688 @@
+[
+  {
+    "id": "aspire",
+    "name": "ASPIRE",
+    "arxiv": "2607.00272",
+    "url": "https://arxiv.org/abs/2607.00272",
+    "year": 2026,
+    "group": "skills",
+    "layers": [
+      "C3"
+    ],
+    "autonomy": "A2（L1–L3）",
+    "goal": "智能体化技能发现与持续积累",
+    "noteEn": "Agentic skill discovery with failure diagnosis, repair and continual accumulation.",
+    "method": "细粒度多模态执行轨迹 + 失败诊断修复 + 技能库蒸馏 + 进化搜索",
+    "limit": "真机仍需人工重置/初始引导；依赖冻结 LLM 能力"
+  },
+  {
+    "id": "cap-x",
+    "name": "CaP-X",
+    "arxiv": "2603.22435",
+    "url": "https://arxiv.org/abs/2603.22435",
+    "year": 2026,
+    "group": "foundation",
+    "layers": [
+      "C1",
+      "C2"
+    ],
+    "autonomy": "A1（L1）",
+    "goal": "系统评测并改进操作中的编码智能体",
+    "noteEn": "Systematically evaluates and improves coding agents for manipulation.",
+    "method": "CaP-Gym + CaP-Bench（12 模型）；测试时计算扩展；CaP-Agent0",
+    "limit": "性能高度依赖人类设计的抽象层；去掉脚手架即显著退化"
+  },
+  {
+    "id": "cl-o",
+    "name": "Cléo",
+    "arxiv": "",
+    "url": "",
+    "year": 2026,
+    "group": "mechanisms",
+    "layers": [
+      "C1",
+      "C2"
+    ],
+    "autonomy": "A2（L2–L3）",
+    "goal": "机器人开发智能体：看图建仿真→自生成示范→训轻量策略→诊断改进",
+    "noteEn": "A robot-development agent acting as a full-stack engineer: image to simulation to demos to policy.",
+    "method": "编码智能体作\"全栈机器人工程师\"；6 轮自动改进；真机 45 ms/步",
+    "limit": "可变形物体（绳/纸）迁移失败；复杂任务仍需参考视频或人工引导"
+  },
+  {
+    "id": "coap-embodied-turing-machines",
+    "name": "COAP / Embodied Turing Machines",
+    "arxiv": "2610.12369",
+    "url": "https://arxiv.org/abs/2610.12369",
+    "year": 2026,
+    "group": "mechanisms",
+    "layers": [
+      "C2",
+      "C3"
+    ],
+    "autonomy": "A1（L1）",
+    "goal": "以\"具身图灵机\"视角把决策完全写成有状态代码，作为 RSI 介质",
+    "noteEn": "Code-only-as-policy: decisions as stateful code, with an offline RSI loop.",
+    "method": "Code-Only-as-Policy；显式状态五分类；离线 RSI 循环",
+    "limit": "仅仿真（依赖仿真器参数/网格）；离线开发成本高；成功率约 70.24%"
+  },
+  {
+    "id": "demofoundry",
+    "name": "DemoFoundry",
+    "arxiv": "2611.34671",
+    "url": "https://arxiv.org/abs/2611.34671",
+    "year": 2026,
+    "group": "data",
+    "layers": [
+      "C2"
+    ],
+    "autonomy": "A1（L1）",
+    "goal": "用编码智能体 + 生成式渲染合成照片级、动作对齐的示范",
+    "noteEn": "Coding agents plus generative rendering synthesise photo-real, action-aligned demonstrations.",
+    "method": "真实-代理视频对训练渲染器；程序化交互生成代理视频；执行检查筛选",
+    "limit": "多视角一致性、自回归漂移；未验证对策略泛化的因果贡献"
+  },
+  {
+    "id": "embodiedsmith",
+    "name": "EmbodiedSmith",
+    "arxiv": "2610.07969",
+    "url": "https://arxiv.org/abs/2610.07969",
+    "year": 2026,
+    "group": "data",
+    "layers": [
+      "C2"
+    ],
+    "autonomy": "A1/A2（L1）",
+    "goal": "通过仿真中的\"递归自我改进飞轮\"扩展具身数据",
+    "noteEn": "A simulation-side recursive data flywheel that jointly refines scenes and tasks.",
+    "method": "场景生成↔任务生成联合精化；物理探针与运动可行性闸门；支持可变形/流体/人形",
+    "limit": "部分可变形恢复仍为已知局限；物理真实感有限"
+  },
+  {
+    "id": "embodiedswe",
+    "name": "EmbodiedSWE",
+    "arxiv": "2609.27308",
+    "url": "https://arxiv.org/abs/2609.27308",
+    "year": 2026,
+    "group": "data",
+    "layers": [
+      "C1",
+      "C2"
+    ],
+    "autonomy": "A1（L1）",
+    "goal": "编码智能体解长程灵巧操作，并把解转成可扩展监督",
+    "noteEn": "Coding agents solve long-horizon dexterous manipulation and turn solutions into scalable supervision.",
+    "method": "EmbodiedSWE-Bench（接触丰富/可变形/长程）+ GEN 轨迹扩展 + VLA 微调 + 真机验证",
+    "limit": "依赖大量迭代交互；解通常针对单任务实例特化；未改机制"
+  },
+  {
+    "id": "embodirsi",
+    "name": "EmbodiRSI",
+    "arxiv": "2609.38905",
+    "url": "https://arxiv.org/abs/2609.38905",
+    "year": 2026,
+    "group": "data",
+    "layers": [
+      "C2"
+    ],
+    "autonomy": "A2（L2–L3）",
+    "goal": "面向数据高效适应的 real-to-sim-to-real RSI",
+    "noteEn": "Real-to-sim-to-real recursive self-improvement for data-efficient adaptation.",
+    "method": "协作式纠错生成纠正轨迹 + 自适应数据采集指向策略弱点",
+    "limit": "场景特化，未评估留出工作区；未做组件归因"
+  },
+  {
+    "id": "enpire",
+    "name": "ENPIRE",
+    "arxiv": "2606.19980",
+    "url": "https://arxiv.org/abs/2606.19980",
+    "year": 2026,
+    "group": "mechanisms",
+    "layers": [
+      "C2",
+      "C4",
+      "C5"
+    ],
+    "autonomy": "A1/A2（L1–L2）",
+    "goal": "真机上的智能体化策略自我改进 harness",
+    "noteEn": "An agentic policy self-improvement harness running on real robots.",
+    "method": "EN（自动重置/验证）+ PI（策略改进）+ R（并行 rollout）+ E（智能体分析日志/文献/改基础设施）",
+    "limit": "机器人与算力利用率低；Token 成本随机队规模超线性；无元层证据"
+  },
+  {
+    "id": "grounded-rsi",
+    "name": "Grounded RSI",
+    "arxiv": "2611.39595",
+    "url": "https://arxiv.org/abs/2611.39595",
+    "year": 2026,
+    "group": "mechanisms",
+    "layers": [
+      "C4",
+      "C6"
+    ],
+    "autonomy": "A4（L3 达成；L4 单次未决）",
+    "goal": "冻结 LM、仅改 harness 文本的接地 RSI",
+    "noteEn": "Frozen language model, harness-only grounded RSI with paired validation.",
+    "method": "提出者改写规则/事实；静态门 + 配对验证；统一留出任务族",
+    "limit": "仅仿真；单一 embodiment；单次被提升的元层改动；消融为单次运行"
+  },
+  {
+    "id": "hardwarersi",
+    "name": "HardwareRSI",
+    "arxiv": "2611.39816",
+    "url": "https://arxiv.org/abs/2611.39816",
+    "year": 2026,
+    "group": "mechanisms",
+    "layers": [
+      "C6"
+    ],
+    "autonomy": "A2（L2）",
+    "goal": "机器人硬件的递归自我改进",
+    "noteEn": "Recursive self-improvement of robot hardware from execution feedback.",
+    "method": "从执行反馈识别硬件限制；每次改型的结果指导下一次；HardwareRSI-Bench",
+    "limit": "仿真为主；任务面窄；硬件不可逆风险未充分处理"
+  },
+  {
+    "id": "physical-rsi",
+    "name": "Physical RSI 综述",
+    "arxiv": "2610.18842",
+    "url": "https://arxiv.org/abs/2610.18842",
+    "year": 2026,
+    "group": "reviews",
+    "layers": [
+      "C0",
+      "C6"
+    ],
+    "autonomy": "—（综述/元评测）",
+    "goal": "提出 Physical RSI 概念与 L0–L5 框架并综述",
+    "noteEn": "Defines Physical RSI and an L0–L5 autonomy framework with external evaluation.",
+    "method": "任务身份 \\kappa/\\xi；独立评测器 E；harness 与 model 两条路径",
+    "limit": "不提出方法；未给出可执行的基准"
+  },
+  {
+    "id": "regenharness",
+    "name": "RegenHarness",
+    "arxiv": "2609.27612",
+    "url": "https://arxiv.org/abs/2609.27612",
+    "year": 2026,
+    "group": "mechanisms",
+    "layers": [
+      "C4"
+    ],
+    "autonomy": "A2/A3（L2–L3）",
+    "goal": "证据门控的机器人 harness RSI 协议",
+    "noteEn": "An evidence-gated harness RSI protocol with versioned memory, commit gates and rollback.",
+    "method": "角色隔离上下文、版本化记忆、提交门、回归检查、回滚",
+    "limit": "仅 harness 层；未达元层；真机任务有限"
+  },
+  {
+    "id": "rise",
+    "name": "RISE",
+    "arxiv": "2602.11075",
+    "url": "https://arxiv.org/abs/2602.11075",
+    "year": 2026,
+    "group": "foundation",
+    "layers": [
+      "C1",
+      "C4"
+    ],
+    "autonomy": "A1（L1）",
+    "goal": "用组合世界模型在想象中自我改进策略",
+    "noteEn": "Self-improvement in imagination with compositional world models.",
+    "method": "多视角可控动力学模型 + 进度价值模型 + 想象 rollout 闭环",
+    "limit": "三任务真机验证；世界模型偏差可能被策略利用"
+  },
+  {
+    "id": "rpg",
+    "name": "RPG",
+    "arxiv": "2610.02204",
+    "url": "https://arxiv.org/abs/2610.02204",
+    "year": 2026,
+    "group": "skills",
+    "layers": [
+      "C3"
+    ],
+    "autonomy": "A2（L3）",
+    "goal": "不更新权重的机器人执行系统自主改进",
+    "noteEn": "A robot execution system that improves itself without updating weights.",
+    "method": "重建/练习/回真机；利用特权仿真状态诊断；跨任务验证候选改动",
+    "limit": "API 限流限制并行；共享技能的重叠修改难以整合；无权重学习"
+  },
+  {
+    "id": "sear",
+    "name": "SEAR",
+    "arxiv": "2610.18792",
+    "url": "https://arxiv.org/abs/2610.18792",
+    "year": 2026,
+    "group": "mechanisms",
+    "layers": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "autonomy": "A1/A2（L1–L3）",
+    "goal": "自演化智能体机器人框架 + 带对照的基准",
+    "noteEn": "A self-evolving agentic robotics framework with a control-conditioned benchmark.",
+    "method": "三种模式（code-as-policy / agent-as-policy / auto-research）；密封判官；五级距离控制",
+    "limit": "每条件仅 3 次运行；按墙钟而非算力匹配预算；真机从空库开始"
+  },
+  {
+    "id": "absolute-zero",
+    "name": "Absolute Zero",
+    "arxiv": "2505.03335",
+    "url": "https://arxiv.org/abs/2505.03335",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C2",
+      "C4"
+    ],
+    "autonomy": "A2ᴰ（L2）",
+    "goal": "零数据自博弈推理",
+    "noteEn": "Zero-data self-play for reasoning, with code execution as verifier.",
+    "method": "提出-求解自博弈 + 代码执行验证",
+    "limit": "数字域；任务域受限；无物理 grounding"
+  },
+  {
+    "id": "agent-laboratory",
+    "name": "Agent Laboratory",
+    "arxiv": "2501.04227",
+    "url": "https://arxiv.org/abs/2501.04227",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C5"
+    ],
+    "autonomy": "A1ᴰ（L1）",
+    "goal": "LLM 作研究助手",
+    "noteEn": "LLM research assistants supporting literature review, experiments and reports.",
+    "method": "文献综述 + 实验 + 报告",
+    "limit": "人类主导；非自主发现"
+  },
+  {
+    "id": "ai-scientist-v2",
+    "name": "AI Scientist-v2",
+    "arxiv": "2504.08066",
+    "url": "https://arxiv.org/abs/2504.08066",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C5"
+    ],
+    "autonomy": "A2ᴰ（L3）",
+    "goal": "研讨会级自动发现",
+    "noteEn": "Workshop-level automated discovery via agentic tree search.",
+    "method": "智能体树搜索；无人类模板",
+    "limit": "同上，且依赖特定领域"
+  },
+  {
+    "id": "alphaevolve",
+    "name": "AlphaEvolve",
+    "arxiv": "",
+    "url": "",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C4",
+      "C5"
+    ],
+    "autonomy": "A2ᴰ（L2）",
+    "goal": "LLM 编码智能体进化算法",
+    "noteEn": "Evolving algorithm code with LLM coding agents and automatic evaluation.",
+    "method": "进化式代码搜索 + 自动评估",
+    "limit": "依赖强评估器；数字域"
+  },
+  {
+    "id": "co-scientist",
+    "name": "Co-Scientist",
+    "arxiv": "2502.18864",
+    "url": "https://arxiv.org/abs/2502.18864",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C5"
+    ],
+    "autonomy": "A2ᴰ（L2–L3）",
+    "goal": "多智能体科学假设生成",
+    "noteEn": "Multi-agent hypothesis generation with debate, evolution and meta-review.",
+    "method": "生成-辩论-进化-元评审",
+    "limit": "假设验证仍需人类；领域受限"
+  },
+  {
+    "id": "darwin-g-del-machine",
+    "name": "Darwin Gödel Machine",
+    "arxiv": "2505.22954",
+    "url": "https://arxiv.org/abs/2505.22954",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C6"
+    ],
+    "autonomy": "A3ᴰ（L3–L4）",
+    "goal": "开放式进化自我改进智能体",
+    "noteEn": "Open-ended self-improving agents via an archive and verified self-modification.",
+    "method": "档案库 + 开放式搜索 + 经验证的自修改",
+    "limit": "数字域；评测由自身工具链给出；安全边界弱"
+  },
+  {
+    "id": "seal",
+    "name": "SEAL",
+    "arxiv": "2506.10943",
+    "url": "https://arxiv.org/abs/2506.10943",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C4"
+    ],
+    "autonomy": "A2ᴰ（L2）",
+    "goal": "语言模型自生成适应数据并自改",
+    "noteEn": "A language model that self-generates adaptation data and updates itself.",
+    "method": "自编辑 + 自生成监督 + 强化学习",
+    "limit": "数字域；需外部评测；易退化"
+  },
+  {
+    "id": "self-evolving-agents",
+    "name": "Self-Evolving Agents 综述",
+    "arxiv": "2507.21046",
+    "url": "https://arxiv.org/abs/2507.21046",
+    "year": 2025,
+    "group": "reviews",
+    "layers": [],
+    "autonomy": "—（综述）",
+    "goal": "系统化\"演化什么/何时/如何/何处\"",
+    "noteEn": "Systematises what, when, how and where self-evolving agents evolve.",
+    "method": "分类框架",
+    "limit": "以数字域为主；具身覆盖有限"
+  },
+  {
+    "id": "sica",
+    "name": "SICA",
+    "arxiv": "2504.15228",
+    "url": "https://arxiv.org/abs/2504.15228",
+    "year": 2025,
+    "group": "mechanisms",
+    "layers": [
+      "C6"
+    ],
+    "autonomy": "A3ᴰ（L3）",
+    "goal": "自我改进的编码智能体",
+    "noteEn": "A self-improving coding agent editing its own code and tools.",
+    "method": "自编辑 + 基准反馈",
+    "limit": "数字域；基准过拟合风险；单代"
+  },
+  {
+    "id": "vla",
+    "name": "VLA 综述",
+    "arxiv": "2505.04769",
+    "url": "https://arxiv.org/abs/2505.04769",
+    "year": 2025,
+    "group": "reviews",
+    "layers": [
+      "C1"
+    ],
+    "autonomy": "—（综述）",
+    "goal": "VLA 概念、进展与挑战",
+    "noteEn": "A survey of vision-language-action models: concepts, progress and challenges.",
+    "method": "分类与比较",
+    "limit": "不涉及自我改进"
+  },
+  {
+    "id": "ai-scientist",
+    "name": "AI Scientist",
+    "arxiv": "2408.06292",
+    "url": "https://arxiv.org/abs/2408.06292",
+    "year": 2024,
+    "group": "mechanisms",
+    "layers": [
+      "C5"
+    ],
+    "autonomy": "A2ᴰ（L2–L3）",
+    "goal": "端到端自动化科学发现",
+    "noteEn": "End-to-end automated scientific discovery from idea to paper.",
+    "method": "想法生成 + 实验 + 写作 + 评审",
+    "limit": "想法新颖性有限；评测依赖自动评审；可复现性弱"
+  },
+  {
+    "id": "funsearch",
+    "name": "FunSearch",
+    "arxiv": "",
+    "url": "",
+    "year": 2024,
+    "group": "mechanisms",
+    "layers": [
+      "C4",
+      "C5"
+    ],
+    "autonomy": "A1ᴰ（L1）",
+    "goal": "程序搜索产生数学新发现",
+    "noteEn": "Program search with an automatic evaluator that produces new mathematical findings.",
+    "method": "LLM 提议 + 自动评估器 + 进化",
+    "limit": "需可自动评估的目标；非具身"
+  },
+  {
+    "id": "genie",
+    "name": "Genie",
+    "arxiv": "2402.15391",
+    "url": "https://arxiv.org/abs/2402.15391",
+    "year": 2024,
+    "group": "data",
+    "layers": [
+      "C1",
+      "C2"
+    ],
+    "autonomy": "A0",
+    "goal": "生成式可交互环境",
+    "noteEn": "A generative interactive environment learned from video.",
+    "method": "视频生成 + 潜在动作",
+    "limit": "物理一致性与可控性有限"
+  },
+  {
+    "id": "g-del-agent",
+    "name": "Gödel Agent",
+    "arxiv": "2410.04444",
+    "url": "https://arxiv.org/abs/2410.04444",
+    "year": 2024,
+    "group": "mechanisms",
+    "layers": [
+      "C6"
+    ],
+    "autonomy": "A3ᴰ（L3）",
+    "goal": "自引用智能体框架",
+    "noteEn": "A self-referential framework that modifies its own logic at runtime.",
+    "method": "运行时自修改 + 递归自我改进",
+    "limit": "数字域；需人工设定目标与验证"
+  },
+  {
+    "id": "lrll",
+    "name": "LRLL",
+    "arxiv": "2406.18746",
+    "url": "https://arxiv.org/abs/2406.18746",
+    "year": 2024,
+    "group": "skills",
+    "layers": [
+      "C3"
+    ],
+    "autonomy": "A2（L2–L3）",
+    "goal": "终身技能库学习",
+    "noteEn": "Lifelong learning of a reusable skill library with self-guided exploration.",
+    "method": "软记忆 + 自引导探索 + 技能抽象器 + 终身学习算法",
+    "limit": "仿真桌面；需人类 bootstrap；无梯度策略"
+  },
+  {
+    "id": "openvla",
+    "name": "OpenVLA",
+    "arxiv": "2406.09246",
+    "url": "https://arxiv.org/abs/2406.09246",
+    "year": 2024,
+    "group": "foundation",
+    "layers": [
+      "C1"
+    ],
+    "autonomy": "A0",
+    "goal": "开源 VLA 基座",
+    "noteEn": "An open-source VLA foundation model with open data and weights.",
+    "method": "开放数据 + 开源权重 + 参数高效微调",
+    "limit": "泛化与长程仍受限"
+  },
+  {
+    "id": "0",
+    "name": "π0",
+    "arxiv": "2410.24164",
+    "url": "https://arxiv.org/abs/2410.24164",
+    "year": 2024,
+    "group": "foundation",
+    "layers": [
+      "C1"
+    ],
+    "autonomy": "A0",
+    "goal": "通用机器人控制的 VLA 流模型",
+    "noteEn": "A general-purpose VLA flow model with cross-embodiment pretraining.",
+    "method": "流匹配动作头 + 大规模跨 embodiment 预训练",
+    "limit": "需大量数据；无自我改进机制"
+  },
+  {
+    "id": "dreamerv3",
+    "name": "DreamerV3",
+    "arxiv": "2301.04104",
+    "url": "https://arxiv.org/abs/2301.04104",
+    "year": 2023,
+    "group": "foundation",
+    "layers": [
+      "C1"
+    ],
+    "autonomy": "A0/A1",
+    "goal": "通用世界模型强化学习",
+    "noteEn": "A general world-model RL agent trained in latent imagination.",
+    "method": "潜空间世界模型 + 想象训练",
+    "limit": "长程与接触丰富任务受限"
+  },
+  {
+    "id": "eureka",
+    "name": "Eureka",
+    "arxiv": "2310.12931",
+    "url": "https://arxiv.org/abs/2310.12931",
+    "year": 2023,
+    "group": "mechanisms",
+    "layers": [
+      "C4"
+    ],
+    "autonomy": "A1（L1，M2 级改动）",
+    "goal": "LLM 进化搜索奖励代码",
+    "noteEn": "LLM evolutionary search over reward code, guided by training feedback.",
+    "method": "进化式奖励代码搜索 + 训练反馈",
+    "limit": "每个任务单独优化；搜索空间与评估准则由人给定"
+  },
+  {
+    "id": "robocat",
+    "name": "RoboCat",
+    "arxiv": "2306.11706",
+    "url": "https://arxiv.org/abs/2306.11706",
+    "year": 2023,
+    "group": "skills",
+    "layers": [
+      "C3"
+    ],
+    "autonomy": "A2（L2）",
+    "goal": "多 embodiment 自改进通才智能体",
+    "noteEn": "A multi-embodiment generalist agent trained on self-generated data.",
+    "method": "视觉目标条件决策 Transformer；自生成数据再训练",
+    "limit": "目标条件模仿；未改学习机制"
+  },
+  {
+    "id": "rt-2",
+    "name": "RT-2",
+    "arxiv": "2307.15818",
+    "url": "https://arxiv.org/abs/2307.15818",
+    "year": 2023,
+    "group": "foundation",
+    "layers": [
+      "C1"
+    ],
+    "autonomy": "A0",
+    "goal": "VLA 迁移网页知识到机器人控制",
+    "noteEn": "A vision-language-action model transferring web knowledge to robot control.",
+    "method": "视觉-语言-动作联合微调",
+    "limit": "数据与算力密集；无自我改进"
+  },
+  {
+    "id": "stop",
+    "name": "STOP",
+    "arxiv": "2310.02304",
+    "url": "https://arxiv.org/abs/2310.02304",
+    "year": 2023,
+    "group": "mechanisms",
+    "layers": [
+      "C6"
+    ],
+    "autonomy": "A2ᴰ（L2）",
+    "goal": "递归自我改进的代码生成器",
+    "noteEn": "A self-improving code generator using bootstrap meta-utility.",
+    "method": "自举式元效用",
+    "limit": "数字域；搜索深度有限；易过拟合"
+  },
+  {
+    "id": "td-mpc2",
+    "name": "TD-MPC2",
+    "arxiv": "2310.16828",
+    "url": "https://arxiv.org/abs/2310.16828",
+    "year": 2023,
+    "group": "foundation",
+    "layers": [
+      "C1"
+    ],
+    "autonomy": "A0/A1",
+    "goal": "可扩展世界模型规划",
+    "noteEn": "Scalable world-model planning via implicit dynamics and MPC.",
+    "method": "隐式世界模型 + MPC",
+    "limit": "依赖动力学精度；无自我改进"
+  },
+  {
+    "id": "ttt",
+    "name": "TTT",
+    "arxiv": "2310.13807",
+    "url": "https://arxiv.org/abs/2310.13807",
+    "year": 2023,
+    "group": "mechanisms",
+    "layers": [
+      "C4"
+    ],
+    "autonomy": "A0",
+    "goal": "测试时学习层",
+    "noteEn": "Test-time training layers that adapt hidden state with self-supervision.",
+    "method": "以自监督在测试时更新隐藏状态",
+    "limit": "非机器人专用；稳定性与成本待解"
+  },
+  {
+    "id": "voyager",
+    "name": "Voyager",
+    "arxiv": "2305.16291",
+    "url": "https://arxiv.org/abs/2305.16291",
+    "year": 2023,
+    "group": "skills",
+    "layers": [
+      "C3"
+    ],
+    "autonomy": "A2（L2–L3）",
+    "goal": "开放世界中的终身学习智能体",
+    "noteEn": "A lifelong learning agent with automatic curriculum and a self-verified skill library.",
+    "method": "自动课程 + 技能库 + 自验证迭代提示",
+    "limit": "Minecraft 环境；自验证薄弱；无真机"
+  },
+  {
+    "id": "code-as-policies",
+    "name": "Code as Policies",
+    "arxiv": "2209.07753",
+    "url": "https://arxiv.org/abs/2209.07753",
+    "year": 2022,
+    "group": "foundation",
+    "layers": [
+      "C1",
+      "C2"
+    ],
+    "autonomy": "A1（L1）",
+    "goal": "LLM 生成组合感知原语的策略代码",
+    "noteEn": "Language models generate policy code composed from perception and control primitives.",
+    "method": "语言模型程序 + 分层原语",
+    "limit": "原语由人设计；无自我改进"
+  }
+]

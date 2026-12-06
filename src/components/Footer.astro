@@ -13,8 +13,9 @@ const prefix = locale === 'zh' ? '/zh' : '';
 const links = [
   { label: t.nav[0].label, href: `${prefix}/work/` },
   { label: t.nav[1].label, href: `${prefix}/research/` },
-  { label: t.nav[2].label, href: `${prefix}/notes/` },
-  { label: t.nav[3].label, href: `${prefix}/about/` },
+  { label: t.nav[2].label, href: `${prefix}/library/` },
+  { label: t.nav[3].label, href: `${prefix}/notes/` },
+  { label: t.nav[4].label, href: `${prefix}/about/` },
   { label: t.labels.external, href: `${prefix}/links/` },
   { label: t.social.find((s) => s.href.startsWith('mailto'))?.label ?? 'Email', href: 'mailto:ghwuatxh@gmail.com' },
 ];

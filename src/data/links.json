@@ -7,5 +7,14 @@
     "url": "https://github.com/SiamGaze",
     "year": 2026,
     "note": "代码与实验记录"
+  },
+  {
+    "id": "awesome-wam",
+    "title": "World Action Models 综述（Awesome-WAM）",
+    "titleEn": "World Action Models survey (Awesome-WAM)",
+    "platform": "Survey",
+    "url": "https://openmoss.ai/Awesome-WAM/",
+    "year": 2026,
+    "note": "WAM 定义、架构、训练数据与评测，附可搜索论文库"
   }
 ]

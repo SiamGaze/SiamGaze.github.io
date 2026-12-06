@@ -1,0 +1,255 @@
+---
+import Breadcrumb from '../Breadcrumb.astro';
+import library from '../../data/library.json';
+import type { Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const groups = [
+  { key: 'all', label: zh ? '全部' : 'All' },
+  { key: 'foundation', label: zh ? '具身基础 C1' : 'Foundation C1' },
+  { key: 'data', label: zh ? '经验与数据 C2' : 'Experience & data C2' },
+  { key: 'skills', label: zh ? '技能与智能体 C3' : 'Skills & agents C3' },
+  { key: 'mechanisms', label: zh ? '机制与研究 C4–C6' : 'Mechanisms & research C4–C6' },
+  { key: 'reviews', label: zh ? '综述' : 'Surveys' },
+] as const;
+const counts = Object.fromEntries(groups.map((g) => [g.key, g.key === 'all' ? library.length : library.filter((p) => p.group === g.key).length]));
+const years = library.map((p) => p.year).filter(Boolean);
+const minYear = Math.min(...years);
+const maxYear = Math.max(...years);
+const label = (g: string) => groups.find((x) => x.key === g)?.label ?? g;
+---
+<header class="hero">
+  <div class="container">
+    <Breadcrumb items={[{ label: zh ? '首页' : 'Home', href: zh ? '/zh/' : '/' }, { label: zh ? '论文库' : 'Library' }]} />
+    <p class="kicker">{zh ? '论文库 · 外部收藏' : 'Paper library · external collection'}</p>
+    <h1>{zh ? '研究论文库' : 'Paper library'}</h1>
+    <p class="lede">
+      {zh
+        ? '研究计划背后的外部论文收藏：一份可搜索的阅读清单，不是发表清单。标题与编号指向 arXiv，注释说明它为什么在这个库里。'
+        : 'The external papers behind the research plan, in one searchable list. This is a reading list, not a publication list — titles link to arXiv and notes say why each paper is here.'}
+    </p>
+    <p class="stats">
+      <span><strong>{library.length}</strong> {zh ? '篇论文' : 'papers'}</span>
+      <span><strong>{groups.length - 1}</strong> {zh ? '个分组' : 'groups'}</span>
+      <span><strong>{minYear}–{maxYear}</strong></span>
+    </p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label={zh ? '按分组筛选' : 'Filter by group'}>
+        {groups.map((g) => (
+          <button type="button" class="chip" data-filter={g.key} aria-pressed={g.key === 'all' ? 'true' : 'false'}>
+            {g.label} <span class="count">{counts[g.key]}</span>
+          </button>
+        ))}
+      </div>
+      <div class="tools">
+        <label class="search">
+          <span class="sr-only">{zh ? '搜索论文' : 'Search papers'}</span>
+          <input type="search" data-search placeholder={zh ? '搜索标题 / 注释…' : 'Search title / note…'} />
+        </label>
+        <label class="sort">
+          <span class="sr-only">{zh ? '排序' : 'Sort'}</span>
+          <select data-sort>
+            <option value="new">{zh ? '最新优先' : 'Newest first'}</option>
+            <option value="old">{zh ? '最早优先' : 'Oldest first'}</option>
+            <option value="az">{zh ? '名称 A–Z' : 'Name A–Z'}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p class="empty" data-empty hidden>{zh ? '没有匹配的论文。' : 'No matching papers.'}</p>
+
+    <div class="papers" data-list>
+      {library.map((p) => (
+        <article
+          class="paper"
+          data-paper
+          data-group={p.group}
+          data-year={p.year}
+          data-name={p.name.toLowerCase()}
+        >
+          <div class="paper-head">
+            <h2>
+              {p.url ? (
+                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+              ) : (
+                p.name
+              )}
+            </h2>
+            <span class="paper-year">{p.year || '—'}</span>
+          </div>
+          <div class="paper-meta">
+            <span class="tag group">{label(p.group)}</span>
+            {p.layers.length > 0 && <span class="tag">{p.layers.join(' · ')}</span>}
+            {p.autonomy && p.autonomy !== '—' && <span class="tag">{p.autonomy}</span>}
+            {p.arxiv && <span class="tag mono">arXiv:{p.arxiv}</span>}
+          </div>
+          <p class="paper-note">{zh ? p.goal : p.noteEn}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="related">
+      <span class="related-label">{zh ? '相关综述' : 'Related survey'}</span>
+      <div>
+        <a href="https://openmoss.ai/Awesome-WAM/" target="_blank" rel="noopener noreferrer">World Action Models: The Next Frontier in Embodied AI — OpenMOSS</a>
+        <p>{zh ? 'WAM 综述与可搜索论文库：World Action Models 的定义、Cascaded / Joint 架构、数据与评测。' : 'A WAM survey with a searchable paper library: definitions, Cascaded / Joint architectures, training data and evaluation.'}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  if (list) {
+    const papers = Array.from(list.querySelectorAll<HTMLElement>('[data-paper]'));
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const search = document.querySelector<HTMLInputElement>('[data-search]');
+    const sort = document.querySelector<HTMLSelectElement>('[data-sort]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    let active = 'all';
+    let query = '';
+
+    const apply = () => {
+      let visible = 0;
+      for (const paper of papers) {
+        const matchGroup = active === 'all' || paper.dataset.group === active;
+        const matchQuery = !query || (paper.dataset.name ?? '').includes(query) || (paper.textContent ?? '').toLowerCase().includes(query);
+        const show = matchGroup && matchQuery;
+        paper.hidden = !show;
+        if (show) visible++;
+      }
+      if (empty) empty.hidden = visible !== 0;
+      const mode = sort?.value ?? 'new';
+      const sorted = [...papers].sort((a, b) => {
+        if (mode === 'az') return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+        const ya = Number(a.dataset.year) || 0;
+        const yb = Number(b.dataset.year) || 0;
+        return mode === 'old' ? ya - yb : yb - ya;
+      });
+      for (const paper of sorted) list.appendChild(paper);
+    };
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        active = chip.dataset.filter ?? 'all';
+        for (const c of chips) c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+        apply();
+      });
+    }
+    search?.addEventListener('input', () => {
+      query = search.value.trim().toLowerCase();
+      apply();
+    });
+    sort?.addEventListener('change', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.15; letter-spacing: -0.02em; }
+  .lede { margin-top: 16px; max-width: 46em; color: var(--ink-2); font-size: 15px; line-height: 1.8; }
+  .stats { display: flex; gap: 28px; margin-top: 22px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
+  .stats strong { font-family: var(--font-serif); font-size: 18px; font-weight: 400; color: var(--ink); margin-right: 4px; }
+  .toolbar { display: grid; gap: 16px; margin-bottom: 24px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip .count { opacity: 0.65; }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; }
+  .search input {
+    width: min(320px, 60vw);
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 2px;
+  }
+  .search input:focus { outline: none; border-color: var(--accent); }
+  .sort select {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .empty { padding: 24px 0; color: var(--ink-3); font-size: 13px; }
+  .papers { border-top: 1px solid var(--line); }
+  .paper { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .paper[hidden] { display: none; }
+  .paper-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .paper-head h2 { font-size: 17px; line-height: 1.4; }
+  .paper-head a { border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .paper-head a:hover { color: var(--accent); border-color: var(--accent); }
+  .paper-year { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+  .paper-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 6px; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    padding: 2px 7px;
+  }
+  .tag.group { color: var(--ink-2); }
+  .paper-note { font-size: 13px; color: var(--ink-2); line-height: 1.75; max-width: 60em; }
+  .related {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .related-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink-3); padding-top: 2px; }
+  .related a { font-size: 14px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .related a:hover { color: var(--accent); border-color: var(--accent); }
+  .related p { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
+  @media (max-width: 600px) {
+    .toolbar { gap: 12px; }
+    .search input { width: 100%; }
+    .related { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>

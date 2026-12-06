@@ -73,6 +73,7 @@ const zh: SiteCopy = {
   nav: [
     { label: '项目', href: '/zh/work/' },
     { label: '研究', href: '/zh/research' },
+    { label: '论文库', href: '/zh/library/' },
     { label: '笔记', href: '/zh/notes/' },
     { label: '关于', href: '/zh/about/' },
     { label: '联系', href: '/zh/#contact' },
@@ -183,6 +184,7 @@ const en: SiteCopy = {
   nav: [
     { label: 'Work', href: '/work/' },
     { label: 'Research', href: '/research' },
+    { label: 'Library', href: '/library/' },
     { label: 'Notes', href: '/notes/' },
     { label: 'About', href: '/about/' },
     { label: 'Contact', href: '/#contact' },
