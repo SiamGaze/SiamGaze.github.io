@@ -41,9 +41,9 @@ src/
 
 | 要做什么 | 改哪里 |
 |---|---|
-| 改姓名/邮箱/导航/首页文案 | `src/data/site.ts`（`zh` / `en` 两套） |
-| 新增项目案例 | 中文 `src/content/work/zh/<slug>.md` + 英文 `src/content/work/en/<slug>.md`（同名 slug 成对） |
-| 新增笔记 | 中文 `src/content/docs/notes/<slug>.md` + 英文 `src/content/docs/en/notes/<slug>.md`，并在 `astro.config.mjs` 的 sidebar 登记（含 `translations.en`） |
+| 改姓名/邮箱/导航/首页文案 | `src/data/site.ts`（`en` / `zh` 两套） |
+| 新增项目案例 | 英文 `src/content/work/en/<slug>.md` + 中文 `src/content/work/zh/<slug>.md`（同名 slug 成对） |
+| 新增笔记 | 英文 `src/content/docs/notes/<slug>.md` + 中文 `src/content/docs/zh/notes/<slug>.md`，并在 `astro.config.mjs` 的 sidebar 登记（含 `translations.en`） |
 | 新增研究/知识库条目 | 改 `src/data/papers.json`（title/titleEn/venue/venueEn/year） |
 | 新增外部内容 | 改 `src/data/links.json` |
 | 重新生成 OG 图 | `npm run og`（需要本机 Chrome） |
@@ -77,10 +77,10 @@ grep -rn "CF_WEB_ANALYTICS_TOKEN_PLACEHOLDER" \
 
 ## 双语（i18n）
 
-- 中文为默认语言：`/`、`/work/`、`/papers/`、`/about/`、`/links/`、`/notes/`
-- 英文在 `/en/` 前缀下：`/en/`、`/en/work/` … `/en/notes/`
-- 主站右上角 **EN / 中文** 切换（切换后停留在同一页面）；笔记区用 Starlight 自带语言选择器
-- 路径映射在 `src/lib/i18n.ts`；每页输出 `hreflang`（zh-CN / en / x-default）
+- **英文为默认语言**（根路径）：`/`、`/work/`、`/papers/`、`/about/`、`/links/`、`/notes/`
+- 中文在 `/zh/` 前缀下：`/zh/`、`/zh/work/` … `/zh/notes/`，**需点击右上角「中文」才会进入**
+- 主站右上角切换（切换后停留在同一页面）；笔记区用 Starlight 自带语言选择器（默认英文）
+- 路径映射在 `src/lib/i18n.ts`；每页输出 `hreflang`（en / zh-CN / x-default=en）
 - 添加内容时**中英成对**：`work/zh` + `work/en`、`docs/notes` + `docs/en/notes`
 
 ## 验证结果（2026-12-06）
@@ -90,9 +90,9 @@ grep -rn "CF_WEB_ANALYTICS_TOKEN_PLACEHOLDER" \
 | `npm run check` | 0 error |
 | `npm run build` | 成功，0 warning，27 页（zh 13 + en 13 + 404） |
 | 首页可见正文 | 900 字（≤900 限制） |
-| 浏览器审计（16 路由 × 3 宽度 = 48 条） | 0 异常：无横向滚动、每页唯一 `h1`、lang 正确、外链 rel 正确 |
+| 浏览器审计（20 路由 × 3 宽度 = 60 条） | 0 异常：无横向滚动、每页唯一 `h1`、lang 正确、外链 rel 正确 |
 | 首页强调色元素 | 3 处（kicker / H1 强调词 / 邮箱） |
-| 双语搜索 E2E | 中文搜「调度器」、英文搜 "scheduler" 均命中 |
+| 双语搜索 E2E | 英文搜 "world model"、中文搜「世界模型」均命中 |
 | Lighthouse（首页） | Desktop 100/100/96/100，Mobile 100/100/96/100（性能/可访问性/最佳实践/SEO） |
 
 截图与原始报告见 `audit/`。完整执行过程见外层 `../施工执行记录-v1.md`。

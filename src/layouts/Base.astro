@@ -22,11 +22,11 @@ const canonical = new URL(currentPath, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const fullTitle = title ? `${title} · ${t.name}` : t.title;
 const pageDescription = description ?? t.description;
-const isHome = currentPath === '/' || currentPath === '/en/';
+const isHome = currentPath === '/' || currentPath === '/zh/';
 
 const is404Path = /\/404$/.test(currentPath.replace(/\/$/, ''));
-const zhHref = new URL(is404Path ? '/' : withLocale('zh', currentPath), Astro.site);
-const enHref = new URL(is404Path ? '/en/' : withLocale('en', currentPath), Astro.site);
+const zhHref = new URL(is404Path ? '/zh/' : withLocale('zh', currentPath), Astro.site);
+const enHref = new URL(is404Path ? '/' : withLocale('en', currentPath), Astro.site);
 
 const person = {
   '@context': 'https://schema.org',
@@ -51,7 +51,7 @@ const person = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh-CN" href={zhHref} />
     <link rel="alternate" hreflang="en" href={enHref} />
-    <link rel="alternate" hreflang="x-default" href={zhHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={pageDescription} />

@@ -1,23 +1,23 @@
 ---
-title: 研究项目怎么变成工程组织
-description: 世界模型项目从预研转工程化：先建验收，再建评测，最后才是排期。
+title: Turning research into an engineering organization
+description: Acceptance first, evaluation second, scheduling last.
 sidebar:
-  label: 研究项目怎么变成工程组织
+  label: Turning research into engineering
   order: 1
 ---
 
-研究项目转工程化，卡点通常不是技术，是"什么叫完成"。
+The blocker in moving research to engineering is rarely technical. It is that nobody has defined "done".
 
-## 三个先后顺序
+## An order that works
 
-1. **先定验收**：把研究方向拆成可验收的工程项。没有验收标准，进度只能靠口头同步。
-2. **再定评测**：模型好坏必须有统一口径。对外部评测集做结果对齐，把主观判断变成可复现的分数。
-3. **最后排期**：有了验收和评测，周期才有意义。反过来做，排期只会变成"再给两周"。
+1. **Define acceptance first.** Break research directions into reviewable engineering items. Without acceptance criteria, progress is tracked verbally.
+2. **Then define evaluation.** "Better" needs a shared definition: align on external benchmarks and turn judgement into a reproducible score.
+3. **Schedule last.** Only after acceptance and evaluation does a schedule mean anything. The reverse turns planning into "give it two more weeks".
 
-## 一个具体做法
+## One concrete mechanism
 
-周任务验收 + 任务管理表 + 周报，形成"计划—执行—复盘"闭环。5 到 7 月 40 多次技术例会的作用不是"开会多"，而是让每个任务都有负责人和验收人。
+Weekly task acceptance, a task board and weekly reports: plan, execute, review. Over 40 technical syncs from May to July, each item had an owner and an acceptance owner.
 
-## 打分制
+## Scoring
 
-数据 / 模型 / 评测三类指标，权重 40/30/30。打分制的价值在于：当资源有限时，能明确知道该砍什么、该保什么。
+Three metric groups — data, model, evaluation — weighted 40/30/30. The point of scoring is that when resources are limited, you know what to cut and what to protect.

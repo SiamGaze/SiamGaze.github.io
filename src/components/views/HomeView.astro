@@ -26,15 +26,15 @@ const papers = (await getCollection('papers'))
   .slice(0, 3);
 
 const prefix = docsPrefix(locale);
-const indexId = locale === 'zh' ? 'notes' : 'en/notes';
+const indexId = locale === 'zh' ? 'zh/notes' : 'notes';
 const notes = (await getCollection('docs'))
   .filter((n) => n.id.startsWith(prefix) && n.id !== indexId && n.id !== `${prefix}index`)
   .sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99))
   .slice(0, 3);
 
 const noteHref = (id: string) => {
-  const slug = id.replace(/^en\//, '').replace(/^notes\//, '').replace(/\/index$/, '');
-  return locale === 'zh' ? `/notes/${slug}/` : `/en/notes/${slug}/`;
+  const slug = id.replace(/^(zh|en)\//, '').replace(/^notes\//, '').replace(/\/index$/, '');
+  return locale === 'zh' ? `/zh/notes/${slug}/` : `/notes/${slug}/`;
 };
 const workHref = (id: string) => withLocale(locale, `/work/${id}/`);
 ---

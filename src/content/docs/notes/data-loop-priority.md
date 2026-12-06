@@ -1,30 +1,30 @@
 ---
-title: 用"是否缩短数据闭环周期"做唯一标尺
-description: 资源有限时，优先做能缩短"场景→数据→训练→验证"这一圈的事。
+title: "One yardstick: does it shorten the data loop?"
+description: When resources are scarce, prioritize whatever shortens scenario → data → training → validation.
 sidebar:
-  label: 数据闭环的唯一标尺
+  label: The data-loop yardstick
   order: 4
 ---
 
-资源有限的时候，优先级怎么定？我的标尺只有一个：**这件事能不能缩短数据闭环周期。**
+How do you set priorities with limited resources? I use a single yardstick: **does this shorten the data loop?**
 
-## 闭环四段
+## Four stages
 
-场景 → 数据 → 训练 → 验证。任何一段变慢，整圈都慢。
+Scenario → data → training → validation. Slow down any stage and the whole loop slows down.
 
-## 按标尺排序
+## Sort by the yardstick
 
-优先做：
+Do first:
 
-- 仿真引擎稳定性（崩一次，整圈重跑）
-- 数据管线自动化（清洗、格式、清单）
-- 评测口径统一（否则验证无法比较）
+- Simulation engine stability (one crash reruns the whole loop)
+- Data pipeline automation (cleaning, formats, checklists)
+- Unified evaluation (otherwise validation cannot compare)
 
-往后放：
+Do later:
 
-- 只优化单点指标、不影响闭环速度的事
-- 为了"看起来先进"引入的新工具
+- Single-point metric tuning that does not affect loop speed
+- New tools added to look advanced
 
-## 一个例子
+## An example
 
-数据产线立项时，我否掉了"先上最先进的标注工具"，选择先把数据湖和格式对齐做掉。原因很简单：工具再先进，格式不统一，闭环还是跑不动。
+When kicking off the data pipeline, I rejected "adopt the most advanced labeling tool first" and fixed the data lake and format alignment first. The reason is simple: without a consistent format, an advanced tool does not make the loop move.

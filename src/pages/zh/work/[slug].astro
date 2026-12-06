@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import WorkArticle from '../../../components/WorkArticle.astro';
 
 export async function getStaticPaths() {
-  const works = await getCollection('workEn', (e) => !e.data.draft);
+  const works = await getCollection('work', (e) => !e.data.draft);
   const sorted = works.sort((a, b) => a.data.order - b.data.order);
   return sorted.map((entry, i) => ({
     params: { slug: entry.id },
@@ -14,4 +14,4 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 ---
-<WorkArticle locale="en" entry={entry} prev={prev} next={next} Content={Content} />
+<WorkArticle locale="zh" entry={entry} prev={prev} next={next} Content={Content} />

@@ -1,21 +1,21 @@
 ---
-title: 文档体系是基础设施，不是文书工作
-description: 8 个子文档、30 节架构准则，解决的是新人上手和跨部门对齐。
+title: Documentation is infrastructure, not paperwork
+description: 8 sub-docs and 30 architecture rules make onboarding and alignment possible.
 sidebar:
-  label: 文档体系是基础设施
+  label: Documentation is infrastructure
   order: 2
 ---
 
-仿真平台最容易被低估的成本是"接手成本"：多套仿真器、数据格式不统一，新人进来根本接不上手。
+The most underrated cost of a simulation platform is hand-over cost: several simulators, inconsistent data formats, and no way for a newcomer to take over.
 
-## 文档体系该写什么
+## What to write
 
-- 主文档：平台边界、核心概念、数据流。
-- 子文档：每个模块的输入输出、失败模式、常见坑。
-- 架构准则：哪些约定不能破，为什么不能破。
+- A main document: platform boundary, core concepts, data flow.
+- Sub-documents: inputs/outputs, failure modes, known traps per module.
+- Architecture rules: which conventions must not be broken, and why.
 
-我们的版本是 8 个子文档、30 节架构准则。写的时候很慢，但写完之后，跨部门对齐和新人上手都省时间。
+Ours came to 8 sub-documents and 30 architecture rules. Slow to write, but it made cross-team alignment and onboarding cheaper.
 
-## 判断标准
+## How to judge
 
-文档不是越多越好。判断标准只有一个：**看文档能不能让一个没参与过的人独立跑通一个最小流程。** 能，就算基础设施；不能，就是文书。
+More documentation is not better. One test: **can someone who was not involved run a minimal flow end to end, using only the docs?** If yes, it is infrastructure. If not, it is paperwork.

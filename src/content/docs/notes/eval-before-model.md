@@ -1,26 +1,26 @@
 ---
-title: 评测口径要先于模型创新
-description: 先定怎么衡量，再谈怎么优化；外部评测要对齐，内部指标要能复现。
+title: Define evaluation before chasing model gains
+description: Decide how to measure first; align external benchmarks and keep internal metrics reproducible.
 sidebar:
-  label: 评测口径要先于模型创新
+  label: Evaluation before model gains
   order: 5
 ---
 
-世界模型项目里最容易跳过的一步是评测：大家都在改模型，没人定义"什么叫更好"。
+The step most often skipped in a world-model project is evaluation: everyone iterates on the model, nobody defines "better".
 
-## 顺序不能反
+## The order cannot be reversed
 
-先建评测，再谈优化。没有统一口径时，模型迭代会变成各说各话：你的指标涨了，我的指标掉了，最后只能靠主观投票。
+Build evaluation first, then optimize. Without a shared definition, iterations turn into arguments — your metric is up, mine is down, and the decision becomes a vote.
 
-## 两件事
+## Two things
 
-1. **内部指标可复现**：同一份数据、同一套脚本、同一个随机种子，任何人跑出来结果一致。
-2. **外部评测对齐**：对接公开评测集（WorldArena、PhyGround 这类）做结果对齐，避免自建指标自我循环。
+1. **Internal metrics must reproduce.** Same data, same script, same seed: anyone gets the same number.
+2. **Align with external benchmarks.** Compare against public evaluations such as WorldArena and PhyGround so internal metrics do not become self-referential.
 
-## 一个判断
+## A rule of thumb
 
-如果两个模型的差异在评测噪声范围内，就不要宣称"提升"。先让评测的分辨率够用，再谈模型。
+If the gap between two models is within evaluation noise, do not claim an improvement. Make the measurement sharp enough first.
 
-## 结论
+## Conclusion
 
-评测不是模型工作的收尾，是前提。先把"怎么衡量"写下来，后面的优化才有方向。
+Evaluation is not the cleanup after model work; it is the precondition. Write down how you measure, and optimization gets a direction.

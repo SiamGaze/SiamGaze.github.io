@@ -1,66 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base locale="zh" title="页面不存在 / Page not found">
+<Base locale="en" title="Page not found">
   <section class="section">
     <div class="container narrow">
       <p class="code">404</p>
-      <h1>这句话不在这条路径上</h1>
-      <p class="lede">可能是链接过期，或者地址拼错了。可以回到首页，或者直接看看项目与笔记。</p>
+      <h1>This page is not on this path</h1>
+      <p class="lede">The link may be outdated, or the address is mistyped. Head back home, or jump to work and notes.</p>
       <div class="actions">
-        <a class="btn btn-solid" href="/">返回首页</a>
-        <a class="btn btn-ghost" href="/work/">看项目</a>
-        <a class="btn btn-ghost" href="/notes/">读笔记</a>
+        <a class="btn btn-solid" href="/">Back home</a>
+        <a class="btn btn-ghost" href="/work/">See work</a>
+        <a class="btn btn-ghost" href="/notes/">Read notes</a>
       </div>
-      <p class="en">This page does not exist. Head back to <a href="/en/">the English homepage</a>.</p>
-      <p class="contact">找不到的话，发邮件给我：<a href="mailto:ghwuatxh@gmail.com">ghwuatxh@gmail.com</a></p>
+      <p class="zh">中文站：<a href="/zh/">https://siamgaze.github.io/zh/</a></p>
+      <p class="contact">Still stuck? Email me at <a href="mailto:ghwuatxh@gmail.com">ghwuatxh@gmail.com</a></p>
     </div>
   </section>
 </Base>
 
 <style>
-  .narrow {
-    max-width: 720px;
-  }
-
+  .narrow { max-width: 720px; }
   .code {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.18em;
     color: var(--ink-3);
   }
-
   h1 {
     margin-top: 12px;
     font-size: clamp(30px, 4.4vw, 46px);
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
-
-  .lede {
-    margin-top: 16px;
-    color: var(--ink-2);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .en {
-    margin-top: 24px;
-    font-size: 14px;
-    color: var(--ink-2);
-  }
-
-  .en a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
+  .lede { margin-top: 16px; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .zh { margin-top: 24px; font-size: 14px; color: var(--ink-2); }
+  .zh a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   .contact {
     margin-top: 40px;
     padding-top: 16px;
@@ -68,10 +43,5 @@ import Base from '../layouts/Base.astro';
     font-size: 13px;
     color: var(--ink-3);
   }
-
-  .contact a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+  .contact a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 </style>

@@ -1,23 +1,23 @@
 ---
-title: AI 提效工具怎么推
-description: 先自己跑通，再教会别人；衡量标准是省下来的时间，不是接入了多少工具。
+title: Rolling out AI tooling
+description: Get it working yourself first, then teach it; measure saved time, not tool count.
 sidebar:
-  label: AI 提效工具怎么推
+  label: Rolling out AI tooling
   order: 6
 ---
 
-团队里推 AI 工具，失败通常不是因为工具不好，是因为"只发通知不落地"。
+AI tooling rollout usually fails not because the tool is bad, but because it stops at an announcement.
 
-## 三步
+## Three steps
 
-1. **自己先跑通**：把模型网关、AI coding 工具接到真实任务上，先产出自己的结果。
-2. **做成可复制的配置**：把接入方式、常用提示、踩坑写成配置指南，别人照着能跑。
-3. **用分享推动**：做定期的提效分享（我们做了 15 期），让用过的人讲，比官方文档更有说服力。
+1. **Make it work yourself first.** Wire the model gateway and AI coding tools into real tasks and produce your own results.
+2. **Make it copyable.** Write the setup, common prompts and pitfalls into a guide that others can follow.
+3. **Use sharing to spread it.** Run regular sessions (we did 15) and let people who used it present; that beats official docs.
 
-## 衡量标准
+## How to measure
 
-不要用"接入了多少工具"衡量，用"省下来的时间"衡量。一个工具如果不能让某类任务明显变快，就不值得推广。
+Do not measure how many tools were adopted. Measure time saved. If a tool does not visibly speed up a class of tasks, it is not worth pushing.
 
-## 一个反例
+## A counter-example
 
-只发工具清单、不配示例和场景，最后只有少数人用。工具推广本质是"降低第一次使用的成本"。
+Publishing a tool list without examples and scenarios ends with only a few users. Rollout is about lowering the cost of the first try.

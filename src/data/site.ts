@@ -66,11 +66,11 @@ const zh: SiteCopy = {
   description:
     '用世界模型和仿真给具身智能造数据：从世界基座模型数据系统起步，做过世界模型项目工程化，现在做具身仿真数据产线。',
   nav: [
-    { label: '项目', href: '/#work' },
-    { label: '研究', href: '/#papers' },
-    { label: '笔记', href: '/#notes' },
-    { label: '关于', href: '/#about' },
-    { label: '联系', href: '/#contact' },
+    { label: '项目', href: '/zh/#work' },
+    { label: '研究', href: '/zh/#papers' },
+    { label: '笔记', href: '/zh/#notes' },
+    { label: '关于', href: '/zh/#about' },
+    { label: '联系', href: '/zh/#contact' },
   ],
   switchLabel: 'EN',
   social: [
@@ -87,7 +87,7 @@ const zh: SiteCopy = {
       { value: '267', unit: '个', label: 'Real-to-Sim 项目调研' },
       { value: '8', unit: '子文档', label: '仿真平台文档体系（30 节准则）' },
     ],
-    primary: { label: '看项目', href: '/work' },
+    primary: { label: '看项目', href: '/zh/work' },
     secondary: { label: '邮件联系', href: 'mailto:ghwuatxh@gmail.com' },
   },
   sections: {
@@ -166,11 +166,11 @@ const en: SiteCopy = {
   description:
     'Building data for embodied AI with world models and simulation: from data systems, through a world-model project, to a simulation data pipeline.',
   nav: [
-    { label: 'Work', href: '/en/#work' },
-    { label: 'Research', href: '/en/#papers' },
-    { label: 'Notes', href: '/en/#notes' },
-    { label: 'About', href: '/en/#about' },
-    { label: 'Contact', href: '/en/#contact' },
+    { label: 'Work', href: '/#work' },
+    { label: 'Research', href: '/#papers' },
+    { label: 'Notes', href: '/#notes' },
+    { label: 'About', href: '/#about' },
+    { label: 'Contact', href: '/#contact' },
   ],
   switchLabel: '中文',
   social: [
@@ -187,7 +187,7 @@ const en: SiteCopy = {
       { value: '267', unit: 'projects', label: 'Real-to-Sim survey' },
       { value: '8', unit: 'docs', label: 'Simulation docs (30 architecture rules)' },
     ],
-    primary: { label: 'See work', href: '/en/work' },
+    primary: { label: 'See work', href: '/work' },
     secondary: { label: 'Email me', href: 'mailto:ghwuatxh@gmail.com' },
   },
   sections: {

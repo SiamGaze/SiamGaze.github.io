@@ -1,25 +1,25 @@
 ---
-title: 仿真到真机的三层 gap
-description: 物理标定、混合数据、评测一致性——三层都要有，缺一层数据就不可信。
+title: Three layers of sim-to-real gap
+description: Physics calibration, mixed data, evaluation consistency — miss one and the data is not trustworthy.
 sidebar:
-  label: 仿真到真机的三层 gap
+  label: Three layers of sim-to-real gap
   order: 3
 ---
 
-仿真和真机的差距，不能笼统归因于"仿真不准"。我习惯拆成三层来处理。
+The gap between simulation and the real robot cannot be blamed on "simulation is inaccurate" as a whole. I split it into three layers.
 
-## 第一层：物理真实性
+## 1. Physical realism
 
-不做盲目域随机化。先标定关键物理量——摩擦、质量、接触刚度，再用真实数据反推参数。随机化是最后手段，不是第一手段。
+No blind domain randomization. Calibrate the key physical quantities first — friction, mass, contact stiffness — and infer parameters from real data. Randomization is the last resort, not the first.
 
-## 第二层：数据比例
+## 2. Data ratio
 
-用物理真实数据生成引擎加真实采集做混合训练，控制 sim/real 比例。比例本身是超参数，要靠实验定，不能拍脑袋。
+Mix physics-realistic generated data with real collection, and control the sim/real ratio. The ratio is a hyperparameter; set it with experiments, not intuition.
 
-## 第三层：评测一致性
+## 3. Evaluation consistency
 
-仿真指标必须和真机指标做一致性校验。一致性不过关的仿真数据，不进训练集——这条最关键，也最容易被跳过。
+Simulation metrics must be validated against real-robot metrics. Data whose consistency check fails does not enter the training set. This is the most important layer and the easiest to skip.
 
-## 结论
+## Conclusion
 
-三层缺一层，数据就不可信。先修物理，再调比例，最后用一致性卡住入口。
+Miss one layer and the data is not trustworthy. Fix physics first, tune the ratio second, and gate the entrance with consistency.

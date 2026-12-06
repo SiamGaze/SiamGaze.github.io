@@ -1,17 +1,17 @@
 ---
-title: 关于这些笔记
-description: 这里放的是工程判断和踩坑记录，不是教程。
+title: About these notes
+description: Engineering judgement and failure post-mortems, not tutorials.
 sidebar:
-  label: 关于这些笔记
+  label: About these notes
   order: 0
 ---
 
-这些笔记记录我在机器人系统与训练基础设施上做过的判断：为什么选 A 不选 B、哪里踩过坑、当时看到了什么数据。
+These notes record the calls I made on robot systems and training infrastructure: why we chose A over B, where we got burned, and what the data said at the time.
 
-写作原则：
+Rules I follow:
 
-- 每篇只讲一件事，结论前置。
-- 能写数字的地方写数字，不能写数字的写清前提。
-- 失败案例和成功案例一样重要。
+- One idea per note, conclusion first.
+- Put numbers on things when possible; otherwise state the assumptions.
+- Failed projects deserve the same write-up as successful ones.
 
-如果某篇笔记对你正在做的事有用，欢迎邮件交流。
+If a note is useful for what you are building, email me.

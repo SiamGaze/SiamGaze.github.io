@@ -21,7 +21,7 @@ const hasCv = existsSync('public/cv.pdf');
       ) : (
         <a class="btn btn-ghost" href={`mailto:ghwuatxh@gmail.com`}>{t.labels.requestCv}</a>
       )}
-      <a class="btn btn-ghost" href={locale === 'zh' ? '/work/' : '/en/work/'}>{t.labels.viewProjects}</a>
+      <a class="btn btn-ghost" href={locale === 'zh' ? '/zh/work/' : '/work/'}>{t.labels.viewProjects}</a>
     </div>
   </div>
 </section>
