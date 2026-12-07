@@ -42,6 +42,31 @@ const label = (g: string) => groups.find((x) => x.key === g)?.label ?? g;
 
 <section class="section">
   <div class="container">
+
+    <div class="local">
+      <span class="local-label">{zh ? '本地论文库' : 'Local paper library'}</span>
+      <h2>{zh ? '这一页之外：1,330 篇的本地论文库' : 'Beyond this page: a 1,330-paper local library'}</h2>
+      <p>
+        {zh
+          ? '我在本地维护一个论文库：papers.csv 是唯一真源，PDF、中文笔记与 Obsidian / Wiki 导出都由它生成；笔记库按研究方向、核心方法、交叉主题、技术标签组织。'
+          : 'I maintain a local paper library where papers.csv is the single source of truth; PDFs, Chinese notes and Obsidian / Wiki exports are generated from it. The notes vault is organised by research directions, core methods, cross-theme notes and technical tags.'}
+      </p>
+      <ul class="local-stats">
+        <li><strong>1,330</strong><span>{zh ? '篇元数据' : 'papers (metadata)'}</span></li>
+        <li><strong>1,315</strong><span>{zh ? '个 PDF' : 'PDFs'}</span></li>
+        <li><strong>309</strong><span>{zh ? '篇中文笔记' : 'Chinese notes'}</span></li>
+        <li><strong>63</strong><span>{zh ? '个研究方向' : 'directions'}</span></li>
+        <li><strong>240</strong><span>{zh ? '个核心方法' : 'methods'}</span></li>
+        <li><strong>301</strong><span>{zh ? '篇交叉主题' : 'cross-theme notes'}</span></li>
+        <li><strong>40</strong><span>{zh ? '个技术标签' : 'tags'}</span></li>
+      </ul>
+      <p class="local-note">
+        {zh
+          ? '以上 42 篇是当前公开的精选阅读清单。完整库的元数据正在接入：只发布标题、年份、领域/方法、标签与外链，不含笔记正文与 PDF。'
+          : 'The 42 papers above are the current public reading list. Full-library metadata is being synced: titles, years, domains/methods, tags and outbound links only — no note bodies or PDFs.'}
+      </p>
+    </div>
+
     <div class="toolbar">
       <div class="filters" role="group" aria-label={zh ? '按分组筛选' : 'Filter by group'}>
         {groups.map((g) => (
@@ -168,6 +193,29 @@ const label = (g: string) => groups.find((x) => x.key === g)?.label ?? g;
   .lede { margin-top: 16px; max-width: 46em; color: var(--ink-2); font-size: 15px; line-height: 1.8; }
   .stats { display: flex; gap: 28px; margin-top: 22px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
   .stats strong { font-family: var(--font-serif); font-size: 18px; font-weight: 400; color: var(--ink); margin-right: 4px; }
+  .local {
+    border: 1px solid var(--line);
+    padding: 22px 24px;
+    margin-bottom: 32px;
+    max-width: 980px;
+  }
+  .local-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--ink-3); }
+  .local h2 { font-size: 20px; margin: 8px 0 10px; line-height: 1.35; }
+  .local p { font-size: 13px; color: var(--ink-2); line-height: 1.8; max-width: 60em; }
+  .local-stats {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin: 16px 0 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .local-stats li { display: flex; align-items: baseline; gap: 6px; }
+  .local-stats strong { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--ink); }
+  .local-stats span { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
+  .local-note { font-size: 11.5px !important; color: var(--ink-3) !important; }
   .toolbar { display: grid; gap: 16px; margin-bottom: 24px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
