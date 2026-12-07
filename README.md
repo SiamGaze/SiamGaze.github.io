@@ -19,22 +19,24 @@ npm run preview    # 预览 dist/
 
 ```
 src/
-├── components/       # Nav / Hero / FactRow / SectionHead / WorkRow / PaperRow / NoteCard / LinkRow / Footer
-├── components/views/ # 双语共用页面视图（Home/WorkList/Papers/About/Links）
+├── components/       # Nav / Hero / SectionHead / WorkRow / PaperRow / NoteCard / Breadcrumb / Footer
+├── components/views/ # Home / WorkList / Papers / Research / About / Links / Library / LibraryAll
 ├── content/
 │   ├── work/zh/      # 中文项目案例 → /work/*
-│   ├── work/en/      # 英文项目案例 → /en/work/*
-│   └── docs/
-│       ├── notes/    # 中文笔记 → /notes/*（Starlight root locale）
-│       └── en/notes/ # 英文笔记 → /en/notes/*
-├── data/             # papers.json / library.json / links.json / site.ts / research.ts（双语文案）
+│   ├── work/en/      # 英文项目案例 → /work/*
+│   └── docs/         # 笔记：英文 root（/notes/*），中文在 docs/zh/notes/（/zh/notes/*）
+├── data/             # site.ts / research.ts / papers.json / library.json / links.json
 ├── layouts/Base.astro
 ├── lib/i18n.ts       # 双语路径映射（stripLocale/withLocale/switchHref）
 ├── lib/types.ts
-├── pages/            # 英文路由（默认）
-├── pages/zh/         # 中文镜像路由（/zh/）
-├── styles/           # tokens.css（变量，两区共用）+ site.css（主站样式）
+├── pages/            # 英文路由（默认）：work / research / library / library/all / notes / about / links
+├── pages/zh/         # 中文镜像路由（/zh/…）
+├── styles/           # tokens.css + site.css
 └── content.config.ts # docs + work + papers + links 集合
+
+public/
+├── og.png
+└── data/library-full.json  # 本地论文库导入产物（1,329 篇元数据，运行时 fetch）
 ```
 
 ## 内容维护
@@ -88,9 +90,9 @@ grep -rn "CF_WEB_ANALYTICS_TOKEN_PLACEHOLDER" \
 | 检查 | 结果 |
 |---|---|
 | `npm run check` | 0 error |
-| `npm run build` | 成功，0 warning，41 页（含论文库 2 页与旧链接重定向页） |
+| `npm run build` | 成功，0 warning，43 页（含论文库 4 页与旧链接重定向页） |
 | 首页可见正文 | 900 字（≤900 限制） |
-| 浏览器审计（22 路由 × 3 宽度 = 66 条） | 0 异常：无横向滚动、每页唯一 `h1`、lang 正确、外链 rel 正确 |
+| 浏览器审计（24 路由 × 3 宽度 = 72 条） | 0 异常：无横向滚动、每页唯一 `h1`、lang 正确、外链 rel 正确 |
 | 首页强调色元素 | 3 处（kicker / H1 强调词 / 邮箱） |
 | 双语搜索 E2E | 英文搜 "world model"、中文搜「世界模型」均命中 |
 | Lighthouse（首页） | Desktop 100/100/96/100，Mobile 100/100/96/100（性能/可访问性/最佳实践/SEO） |
