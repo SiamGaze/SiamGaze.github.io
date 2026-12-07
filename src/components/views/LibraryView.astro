@@ -45,14 +45,14 @@ const label = (g: string) => groups.find((x) => x.key === g)?.label ?? g;
 
     <div class="local">
       <span class="local-label">{zh ? '本地论文库' : 'Local paper library'}</span>
-      <h2>{zh ? '这一页之外：1,330 篇的本地论文库' : 'Beyond this page: a 1,330-paper local library'}</h2>
+      <h2>{zh ? '这一页之外：1,329 篇的本地论文库' : 'Beyond this page: a 1,329-paper local library'}</h2>
       <p>
         {zh
           ? '我在本地维护一个论文库：papers.csv 是唯一真源，PDF、中文笔记与 Obsidian / Wiki 导出都由它生成；笔记库按研究方向、核心方法、交叉主题、技术标签组织。'
           : 'I maintain a local paper library where papers.csv is the single source of truth; PDFs, Chinese notes and Obsidian / Wiki exports are generated from it. The notes vault is organised by research directions, core methods, cross-theme notes and technical tags.'}
       </p>
       <ul class="local-stats">
-        <li><strong>1,330</strong><span>{zh ? '篇元数据' : 'papers (metadata)'}</span></li>
+        <li><strong>1,329</strong><span>{zh ? '篇元数据' : 'papers (metadata)'}</span></li>
         <li><strong>1,315</strong><span>{zh ? '个 PDF' : 'PDFs'}</span></li>
         <li><strong>309</strong><span>{zh ? '篇中文笔记' : 'Chinese notes'}</span></li>
         <li><strong>63</strong><span>{zh ? '个研究方向' : 'directions'}</span></li>
@@ -65,6 +65,9 @@ const label = (g: string) => groups.find((x) => x.key === g)?.label ?? g;
           ? '以上 42 篇是当前公开的精选阅读清单。完整库的元数据正在接入：只发布标题、年份、领域/方法、标签与外链，不含笔记正文与 PDF。'
           : 'The 42 papers above are the current public reading list. Full-library metadata is being synced: titles, years, domains/methods, tags and outbound links only — no note bodies or PDFs.'}
       </p>
+      <a class="local-more" href={zh ? '/zh/library/all/' : '/library/all/'}>
+        {zh ? '浏览全部 1,329 篇论文（可检索元数据）' : 'Browse all 1,329 papers (searchable metadata)'} →
+      </a>
     </div>
 
     <div class="toolbar">
@@ -216,6 +219,18 @@ const label = (g: string) => groups.find((x) => x.key === g)?.label ?? g;
   .local-stats strong { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--ink); }
   .local-stats span { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
   .local-note { font-size: 11.5px !important; color: var(--ink-3) !important; }
+  .local-more {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .local-more:hover { color: var(--accent); border-color: var(--accent); }
   .toolbar { display: grid; gap: 16px; margin-bottom: 24px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {

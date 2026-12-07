@@ -1,0 +1,222 @@
+---
+import { readFileSync, existsSync } from 'node:fs';
+import Breadcrumb from '../Breadcrumb.astro';
+import type { Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const path = 'public/data/library-full.json';
+const data: { domain: string; methods: string[]; year: number }[] = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : [];
+const total = data.length;
+const domainCounts = new Map<string, number>();
+for (const p of data) domainCounts.set(p.domain || 'other', (domainCounts.get(p.domain || 'other') ?? 0) + 1);
+const domains = [...domainCounts.entries()].sort((a, b) => b[1] - a[1]);
+const methodCounts = new Map<string, number>();
+for (const p of data) for (const m of p.methods) if (m) methodCounts.set(m, (methodCounts.get(m) ?? 0) + 1);
+const methods = [...methodCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
+const years = [...new Set(data.map((p) => p.year).filter(Boolean))].sort((a, b) => b - a);
+const minYear = years[years.length - 1] ?? '';
+const maxYear = years[0] ?? '';
+const domainLabel = (d: string) => (d === 'all' ? (zh ? '全部领域' : 'All domains') : d || (zh ? '未分类' : 'other'));
+---
+<header class="hero">
+  <div class="container">
+    <Breadcrumb items={[
+      { label: zh ? '首页' : 'Home', href: zh ? '/zh/' : '/' },
+      { label: zh ? '论文库' : 'Library', href: zh ? '/zh/library/' : '/library/' },
+      { label: zh ? '全部论文' : 'All papers' },
+    ]} />
+    <p class="kicker">{zh ? '本地论文库 · 元数据' : 'Local paper library · metadata'}</p>
+    <h1>{zh ? '全部论文' : 'All papers'}</h1>
+    <p class="lede">
+      {zh
+        ? `从本地论文库导入的 ${total.toLocaleString()} 篇论文元数据：可按关键词、领域、方法、年份检索。只发布标题、作者、年份、领域/方法、标签与外链，不含笔记正文与 PDF。`
+        : `${total.toLocaleString()} paper records imported from my local library. Search by keyword, domain, method or year. Only titles, authors, years, domains/methods, tags and outbound links are published — no note bodies or PDFs.`}
+    </p>
+    <p class="stats">
+      <span><strong>{total.toLocaleString()}</strong> {zh ? '篇论文' : 'papers'}</span>
+      <span><strong>{domains.length}</strong> {zh ? '个领域' : 'domains'}</span>
+      <span><strong>{minYear}–{maxYear}</strong></span>
+    </p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">{zh ? '搜索' : 'Search'}</span>
+        <input type="search" data-search placeholder={zh ? '搜索标题 / 作者 / 标签…' : 'Search title / author / tag…'} />
+      </label>
+      <select data-domain>
+        <option value="all">{domainLabel('all')} · {total}</option>
+        {domains.map(([d, n]) => <option value={d}>{domainLabel(d)} · {n}</option>)}
+      </select>
+      <select data-method>
+        <option value="all">{zh ? '全部方法' : 'All methods'}</option>
+        {methods.map(([m, n]) => <option value={m}>{m} · {n}</option>)}
+      </select>
+      <select data-year>
+        <option value="all">{zh ? '全部年份' : 'All years'}</option>
+        {years.map((y) => <option value={String(y)}>{y}</option>)}
+      </select>
+      <select data-sort>
+        <option value="new">{zh ? '最新优先' : 'Newest first'}</option>
+        <option value="old">{zh ? '最早优先' : 'Oldest first'}</option>
+        <option value="az">{zh ? '标题 A–Z' : 'Title A–Z'}</option>
+      </select>
+      <button type="button" class="reset" data-reset>{zh ? '重置' : 'Reset'}</button>
+    </div>
+
+    <p class="result" data-result></p>
+    <div class="rows" data-list></div>
+    <nav class="pager" data-pager aria-label={zh ? '分页' : 'Pagination'}>
+      <button type="button" data-prev>{zh ? '上一页' : 'Previous'}</button>
+      <span class="page" data-page></span>
+      <button type="button" data-next>{zh ? '下一页' : 'Next'}</button>
+    </nav>
+    <p class="fallback" data-fallback hidden>{zh ? '论文数据加载失败。' : 'Failed to load paper data.'}</p>
+  </div>
+</section>
+
+<script define:vars={{ isZh: zh }}>
+  const PAGE_SIZE = 50;
+  const base = '/data/library-full.json';
+  const list = document.querySelector('[data-list]');
+  const result = document.querySelector('[data-result]');
+  const pager = document.querySelector('[data-pager]');
+  const pageLabel = document.querySelector('[data-page]');
+  const prevBtn = document.querySelector('[data-prev]');
+  const nextBtn = document.querySelector('[data-next]');
+  const fallback = document.querySelector('[data-fallback]');
+  const search = document.querySelector('[data-search]');
+  const domain = document.querySelector('[data-domain]');
+  const method = document.querySelector('[data-method]');
+  const year = document.querySelector('[data-year]');
+  const sort = document.querySelector('[data-sort]');
+  const reset = document.querySelector('[data-reset]');
+  let papers = [];
+  let filtered = [];
+  let page = 1;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const render = () => {
+    const start = (page - 1) * PAGE_SIZE;
+    const slice = filtered.slice(start, start + PAGE_SIZE);
+    list.innerHTML = slice.map((p) => {
+      const tags = [p.domain, ...(p.methods || []).slice(0, 2), ...(p.topics || []).slice(0, 2)].filter(Boolean);
+      const sub = p.titleZh && isZh ? `<p class="title-zh">${esc(p.titleZh)}</p>` : '';
+      const authorList = (p.authors || '').split(';').map((a) => a.trim()).filter(Boolean);
+      const authorShort = authorList.length > 3 ? `${authorList.slice(0, 3).join(', ')} et al.` : authorList.join(', ');
+      const meta = [authorShort, p.venue || (p.arxiv ? 'arXiv' : ''), p.abbrev].filter(Boolean).join(' · ');
+      const title = p.url
+        ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
+        : esc(p.title);
+      return `<article class="row">
+        <div class="row-head"><h2>${title}</h2><span class="year">${p.year || '—'}</span></div>
+        ${sub}
+        ${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
+        ${tags.length ? `<div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      </article>`;
+    }).join('');
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    result.textContent = isZh
+      ? `共 ${filtered.length} 篇 · 第 ${Math.min(start + 1, filtered.length)}–${Math.min(start + PAGE_SIZE, filtered.length)} 篇`
+      : `${filtered.length} papers · showing ${Math.min(start + 1, filtered.length)}–${Math.min(start + PAGE_SIZE, filtered.length)}`;
+    pageLabel.textContent = `${page} / ${totalPages}`;
+    prevBtn.disabled = page <= 1;
+    nextBtn.disabled = page >= totalPages;
+    pager.hidden = filtered.length <= PAGE_SIZE;
+  };
+
+  const apply = () => {
+    const q = (search.value || '').trim().toLowerCase();
+    const d = domain.value;
+    const m = method.value;
+    const y = year.value;
+    const s = sort.value;
+    filtered = papers.filter((p) => {
+      if (d !== 'all' && (p.domain || 'other') !== d) return false;
+      if (m !== 'all' && !(p.methods || []).includes(m)) return false;
+      if (y !== 'all' && String(p.year) !== y) return false;
+      if (q) {
+        const hay = [p.title, p.titleZh, p.authors, p.abbrev, ...(p.methods || []), ...(p.topics || []), ...(p.tags || [])].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const key = (x) => x.added || `${x.year || 0}`;
+    if (s === 'az') filtered.sort((a, b) => a.title.localeCompare(b.title));
+    else if (s === 'old') filtered.sort((a, b) => key(a).localeCompare(key(b)));
+    else filtered.sort((a, b) => key(b).localeCompare(key(a)));
+    page = 1;
+    render();
+  };
+
+  fetch(base)
+    .then((r) => r.json())
+    .then((d) => { papers = d; apply(); })
+    .catch(() => { if (fallback) fallback.hidden = false; });
+
+  for (const el of [search, domain, method, year, sort]) el.addEventListener('input', apply);
+  for (const el of [domain, method, year, sort]) el.addEventListener('change', apply);
+  reset.addEventListener('click', () => {
+    search.value = ''; domain.value = 'all'; method.value = 'all'; year.value = 'all'; sort.value = 'new';
+    apply(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  prevBtn.addEventListener('click', () => { if (page > 1) { page--; render(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  nextBtn.addEventListener('click', () => { if (page < Math.ceil(filtered.length / PAGE_SIZE)) { page++; render(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+</script>
+
+<style is:global>
+  .hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+  .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--ink-3); margin-bottom: 16px; }
+  h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.15; letter-spacing: -0.02em; }
+  .lede { margin-top: 16px; max-width: 48em; color: var(--ink-2); font-size: 15px; line-height: 1.8; }
+  .stats { display: flex; gap: 28px; margin-top: 22px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
+  .stats strong { font-family: var(--font-serif); font-size: 18px; font-weight: 400; color: var(--ink); margin-right: 4px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+  .search input { width: min(340px, 60vw); font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 8px 2px; }
+  .search input:focus { outline: none; border-color: var(--accent); }
+  .toolbar select, .reset {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    cursor: pointer;
+  }
+  .reset:hover, .toolbar select:hover { border-color: var(--accent); color: var(--accent); }
+  .result { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); margin: 0 0 10px; }
+  .rows { border-top: 1px solid var(--line); }
+  .row { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .row h2 { font-size: 15.5px; line-height: 1.45; }
+  .row h2 a { border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .row h2 a:hover { color: var(--accent); border-color: var(--accent); }
+  .year { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+  .title-zh { margin-top: 3px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .meta { margin-top: 4px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tags span { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); border: 1px solid var(--line); padding: 2px 6px; }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
+  .pager button { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); background: transparent; border: 1px solid var(--line); padding: 7px 12px; cursor: pointer; }
+  .pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .pager button:disabled { opacity: 0.4; cursor: default; }
+  .page { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  .fallback { color: var(--ink-3); font-size: 13px; }
+  .row h2, .meta, .title-zh { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .search { grid-column: 1 / -1; }
+    .search input { width: 100%; }
+    .toolbar select, .reset { width: 100%; min-width: 0; }
+    .pager { gap: 10px; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>

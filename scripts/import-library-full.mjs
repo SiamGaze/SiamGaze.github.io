@@ -1,6 +1,6 @@
-// 把本地论文库 papers/metadata/papers.csv 转成站点可用的 library-full.json
-// 用法：node scripts/import-library-full.mjs --csv /path/to/papers.csv [--out src/data/library-full.json]
-// 只导入元数据（标题/年份/领域/方法/标签/外链），不导入笔记正文与 PDF。
+// 把本地论文库 papers/metadata/papers.csv 转成站点论文库数据（仅元数据）。
+// 用法：node scripts/import-library-full.mjs --csv /Volumes/hermes_docs/workspace/papers/metadata/papers.csv
+// 输出：public/data/library-full.json（页面运行时 fetch；同时作为构建期统计源）
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const args = Object.fromEntries(
@@ -10,9 +10,9 @@ const args = Object.fromEntries(
   }, []),
 );
 const csvPath = args.csv;
-const outPath = args.out ?? 'src/data/library-full.json';
+const outPath = args.out ?? 'public/data/library-full.json';
 if (!csvPath) {
-  console.error('usage: node scripts/import-library-full.mjs --csv papers.csv [--out src/data/library-full.json]');
+  console.error('usage: node scripts/import-library-full.mjs --csv <papers.csv> [--out public/data/library-full.json]');
   process.exit(1);
 }
 
@@ -37,60 +37,47 @@ function parseCsv(text) {
   return rows.filter((r) => r.some((v) => v.trim() !== ''));
 }
 
-const pick = (row, aliases) => {
-  for (const a of aliases) if (row[a] != null && String(row[a]).trim() !== '') return String(row[a]).trim();
-  return '';
-};
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const groupOf = (text) => {
-  const t = text.toLowerCase();
-  if (/survey|综述|review/.test(t)) return 'reviews';
-  if (/world model|world-model|dynamics|imagination|video prediction/.test(t)) return 'foundation';
-  if (/vla|vision-language-action|policy|manipulation policy|robot learning/.test(t)) return 'foundation';
-  if (/data|dataset|demonstration|simulation|sim2real|synthetic|rendering|generation/.test(t)) return 'data';
-  if (/skill|agent|code-as-policy|tool|planning/.test(t)) return 'skills';
-  return 'mechanisms';
-};
-const layersOf = (text) => [...new Set((text.match(/C[1-6]/g) ?? []))].slice(0, 4);
-const autonomyOf = (text) => (text.match(/A[0-5]/g) ?? [])[0] ?? '';
-
+const splitMulti = (v) => (v ?? '').replace(/；/g, ';').split(';').map((s) => s.trim()).filter(Boolean);
 const rows = parseCsv(readFileSync(csvPath, 'utf8'));
 const header = rows.shift().map((h) => h.trim());
+const get = (row, key) => (row[key] ?? '').trim();
 const entries = [];
+
 for (const r of rows) {
   const row = Object.fromEntries(header.map((h, i) => [h, r[i] ?? '']));
-  const title = pick(row, ['title', 'name', 'paper_title', '标题']);
+  const title = get(row, 'title_en');
   if (!title) continue;
-  const abbrev = pick(row, ['abbrev', 'abbr', 'short', 'code', '缩写']);
-  const urlRaw = pick(row, ['url', 'link', 'paper_url', 'arxiv', 'arxiv_id', 'doi', 'pdf_url']);
-  const arxivMatch = urlRaw.match(/(\d{4}\.\d{4,5})(v\d+)?/);
-  const arxiv = arxivMatch ? arxivMatch[1] : (pick(row, ['arxiv_id', 'arxiv']).replace(/^arXiv:/i, '') || '');
-  const yearRaw = pick(row, ['year', 'date', 'published', 'pub_year', '年份']);
-  const year = Number((yearRaw.match(/\d{4}/) ?? ['0'])[0]) || 0;
-  const domain = pick(row, ['domain', 'domains', 'field', 'area', '领域']);
-  const method = pick(row, ['method', 'methods', '方法']);
-  const tags = pick(row, ['tags', 'tag', 'keywords', 'labels', '标签']);
-  const summary = pick(row, ['summary', 'abstract', 'note', 'one_line', 'tldr', '一句话']);
-  const text = [title, abbrev, domain, method, tags, summary].join(' ');
+  const id = get(row, 'id') || get(row, 'abbrev');
+  const arxiv = /^\d{4}\.\d{4,5}$/.test(id) ? id : (get(row, 'url').match(/arxiv\.org\/abs\/([^/?#]+)/)?.[1] ?? '');
+  const urlRaw = get(row, 'url');
+  const url = urlRaw || (arxiv ? `https://arxiv.org/abs/${arxiv}` : '');
+  const year = Number((get(row, 'year').match(/\d{4}/) ?? ['0'])[0]) || 0;
+  const venue = get(row, 'venue') || (get(row, 'source').toLowerCase().includes('arxiv') ? 'arXiv' : '');
+  const authors = get(row, 'authors');
+  const domain = get(row, 'domain');
+  const methods = splitMulti(get(row, 'method'));
+  const topics = splitMulti(get(row, 'topic'));
+  const tags = splitMulti(get(row, 'tags_extra'));
   entries.push({
-    id: slug(abbrev || title),
-    name: title,
-    abbrev,
-    arxiv,
-    url: arxiv ? `https://arxiv.org/abs/${arxiv}` : /^https?:/.test(urlRaw) ? urlRaw : '',
+    id,
+    abbrev: get(row, 'abbrev'),
+    title: title.replace(/\$([^$]+)\$/g, '$1'),
+    titleZh: get(row, 'title_cn').replace(/\$([^$]+)\$/g, '$1'),
+    authors,
     year,
-    group: groupOf(text),
-    layers: layersOf([domain, tags].join(' ')),
-    autonomy: autonomyOf([domain, tags].join(' ')),
-    goal: summary,
-    noteEn: summary,
+    venue,
     domain,
-    method,
+    methods,
+    topics,
     tags,
+    url,
+    arxiv,
+    group: domain || 'other',
+    added: get(row, 'reading_date') || get(row, 'added_at'),
   });
 }
-entries.sort((a, b) => (b.year - a.year) || a.name.localeCompare(b.name));
-writeFileSync(outPath, `${JSON.stringify(entries, null, 2)}\n`);
-const counts = entries.reduce((acc, e) => ((acc[e.group] = (acc[e.group] ?? 0) + 1), acc), {});
+entries.sort((a, b) => (b.year - a.year) || a.title.localeCompare(b.title));
+writeFileSync(outPath, `${JSON.stringify(entries, null, 0)}\n`);
+const domains = entries.reduce((acc, e) => ((acc[e.domain] = (acc[e.domain] ?? 0) + 1), acc), {});
 console.log(`imported ${entries.length} papers -> ${outPath}`);
-console.log('groups:', counts);
+console.log('domains:', Object.entries(domains).sort((a, b) => b[1] - a[1]).slice(0, 8));
