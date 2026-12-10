@@ -41,7 +41,7 @@ const splitMulti = (v) => (v ?? '').replace(/；/g, ';').split(';').map((s) => s
 const rows = parseCsv(readFileSync(csvPath, 'utf8'));
 const header = rows.shift().map((h) => h.trim());
 const get = (row, key) => (row[key] ?? '').trim();
-const entries = [];
+let entries = [];
 
 for (const r of rows) {
   const row = Object.fromEntries(header.map((h, i) => [h, r[i] ?? '']));
@@ -76,8 +76,18 @@ for (const r of rows) {
     added: get(row, 'reading_date') || get(row, 'added_at'),
   });
 }
+// 同一 id 可能重复入库：保留字段最完整的一条
+const byId = new Map();
+for (const e of entries) {
+  const prev = byId.get(e.id);
+  if (!prev) { byId.set(e.id, e); continue; }
+  const score = (x) => [x.titleZh, x.authors, x.venue, x.year].filter(Boolean).length;
+  if (score(e) > score(prev)) byId.set(e.id, e);
+}
+const dupCount = entries.length - byId.size;
+entries = [...byId.values()];
 entries.sort((a, b) => (b.year - a.year) || a.title.localeCompare(b.title));
 writeFileSync(outPath, `${JSON.stringify(entries, null, 0)}\n`);
 const domains = entries.reduce((acc, e) => ((acc[e.domain] = (acc[e.domain] ?? 0) + 1), acc), {});
-console.log(`imported ${entries.length} papers -> ${outPath}`);
+console.log(`imported ${entries.length} papers${dupCount ? ` (deduped ${dupCount})` : ''} -> ${outPath}`);
 console.log('domains:', Object.entries(domains).sort((a, b) => b[1] - a[1]).slice(0, 8));
